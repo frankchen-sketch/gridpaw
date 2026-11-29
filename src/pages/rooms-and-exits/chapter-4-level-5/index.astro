@@ -1,0 +1,477 @@
+---
+import SEOHead from '../../../components/SEOHead.astro';
+import GameNav from '../../../components/GameNav.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import SideAd from '../../../components/SideAd.astro';
+import InContentAd from '../../../components/InContentAd.astro';
+import LevelSelector from '../../../components/LevelSelector.astro';
+
+const title = "Rooms & Exits Chapter 4 Level 5 Walkthrough: Dino World";
+const description = "Rooms & Exits Chapter 4 Level 5 Dino World walkthrough: the four-dial sarcophagus matched to the folded paper, the magnet that fishes the Key out of the aquarium, the 3x3 sliding-tile plesiosaur, the three turtle shells set to the N / SE / W plaque, the battery-powered arrow grid, the paint-by-numbers whiteboard, the excavation monitor's 9x9 sudoku and the wall keypad that takes 5372. Every printed number was read more than once.";
+
+const faq = [
+  {
+    q: "What is the code for the keypad in Dino World?",
+    a: "<b>5372</b>. The wall keypad's display is read across four consecutive frames of our capture — <b>5</b>, then <b>53</b>, then <b>537</b>, then <b>5372</b> — so the digits are not a single-frame guess. It is entered at about <b>8:48</b>, right after the sudoku is put away.",
+  },
+  {
+    q: "How long is Dino World, chapter 4 level 5?",
+    a: "The run used for this page is <b>10:17</b> of footage, and the LEVEL COMPLETED card prints <b>Time 29:33</b>. The gap is normal for Rooms &amp; Exits: the clock keeps running while you sit in the inventory or leave the game open, so the card time is total session time rather than the length of the solve.",
+  },
+  {
+    q: "Where do I find the Magnet and what is it for?",
+    a: "The <b>Magnet</b> is on the low display case in the entrance hall, picked up at <b>0:08</b> — the label simply reads <i>Magnet</i>. Its one job is in the aquatic hall: hold it over the <b>aquarium</b> and something metal comes loose and floats to the glass, which the game hands you as a <b>Key</b> at about <b>1:06</b>.",
+  },
+  {
+    q: "How do I open the wooden sarcophagus?",
+    a: "Its lid carries a <b>four-dial symbol lock</b>: four round dials on a band across the lid, each cycling through symbols. The <b>Piece of paper</b> you pick up at <b>0:21</b> is the guide — set the dials to the marks drawn on it and the lid swings open at about <b>0:44</b>. One honest caveat: our clearest read of the paper shows <b>three</b> marks against the lock's <b>four</b> dials (see the last section).",
+  },
+  {
+    q: "What is inside the sarcophagus?",
+    a: "A <b>CD case</b> — and it is not a disc you play. Its cover is a picture of the level's <b>three dinosaur figurines</b> with their facing directions, so it is effectively the answer key for the last lock in the level. The inventory keeps it to the end; it is never combined with anything.",
+  },
+  {
+    q: "How do I get the Key out of the aquarium?",
+    a: "Walk into the aquatic hall through the second archway and use the <b>Magnet</b> on the big tank. The magnet pulls a small metal object off the bottom of the tank and it comes to the glass, which the game awards as a <b>Key</b> at about <b>1:06</b>. You do not need to drain or open the tank.",
+  },
+  {
+    q: "How do the three turtle shells work?",
+    a: "Three shells sit on a low display table — <b>green</b> on the left, <b>gold</b> in the middle, <b>brown</b> on the right — and each one <b>turns in place</b> when you tap it. Under the left shell is a small metal plaque that reads <b>N · SE · W</b>. That is the target: turn the three shells so their headings run north, south-east, west in that left-to-right order. With them set, a compartment in the table opens and hands you a <b>Fossil bone</b> at about <b>2:50</b>.",
+  },
+  {
+    q: "Where does the Fossil bone go?",
+    a: "Into the <b>long shallow tank</b> along the front of the aquatic hall, where a plesiosaur skeleton lies half-submerged. The bone slots into the display, the exhibit reacts and the game pays out two things in a row: a <b>Battery</b> at <b>3:12</b> and a second <b>Dinosaur figurine</b> at about <b>3:15</b>.",
+  },
+  {
+    q: "What is the tablet puzzle and what does it give?",
+    a: "It is a handheld tablet that wants the <b>Battery</b>. The screen holds a grid of green and grey squares with arrow buttons on the frame, and the arrows shift rows and columns until the green squares form one connected shape. Finishing it hands you a <b>Crumpled paper</b> at about <b>3:57</b>.",
+  },
+  {
+    q: "How do I solve the numbered dinosaur painting?",
+    a: "It is <b>paint by numbers</b>. The whiteboard holds a line drawing of a long-necked dinosaur with numbered regions, and the cloth pouch contains <b>coloured stones</b> — the palette. Tap a colour, then tap a region. The finished picture is a <b>green dinosaur</b> in front of a <b>red volcano</b> under a <b>purple-blue sky</b>, with the ground in pale blue. When the last region is filled the floor panel beside the board slides back and gives you a <b>Snake</b> at about <b>5:16</b>.",
+  },
+  {
+    q: "What is the Snake for?",
+    a: "It is a coiled black cable, not a prop animal. It goes to the <b>excavation stand</b> in the dig-site room, and once it is connected the monitor on the stand boots into a <b>9x9 sudoku</b>. That sudoku is the longest single puzzle in the level — the run spends roughly <b>3 minutes</b> on it (5:48 to 8:36).",
+  },
+  {
+    q: "What is the sudoku solution in Dino World?",
+    a: "The grid the run leaves on the monitor is printed in full in the step-by-step section below. We transcribed it and checked it: every row, column and 3x3 box holds 1-9 exactly once, so the transcription is a legal solution. Row 1 reads <b>3 1 2 5 6 7 9 4 8</b>.",
+  },
+  {
+    q: "How do the three pedestals at the end work?",
+    a: "In the cave room at the back there are <b>three stone pedestals</b>. The middle one already holds a squat green figure; the two outer ones are empty and take the two <b>Dinosaur figurines</b> you are carrying. The target is the photo on the <b>CD case</b>: left figure (green with red markings, open mouth) turned to face <b>right</b>, middle figure facing <b>left</b>, right figure (long neck) facing <b>left</b>. Match that and the level ends on the <b>LEVEL COMPLETED!</b> card at <b>10:16</b>.",
+  },
+  {
+    q: "What is the reward for finishing Dino World?",
+    a: "The completion card shows <b>+50</b> coins and a ten-segment efficiency bar. The same screen then offers a <b>Reward! 300</b> panel with the piggy-bank pitch — coins banked for later, not an extra puzzle.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") },
+  })),
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <SEOHead
+    title={title}
+    description={description}
+    canonical="/rooms-and-exits/chapter-4-level-5"
+    type="article"
+    breadcrumbTitle="Rooms & Exits Chapter 4 Level 5"
+  />
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style is:global>
+    :root {
+      --amber: #D97706; --cream: #FFFBF5; --green: #15803D;
+      --text: #3A2F28; --light: #9C8B7B; --border: #F2E4D4;
+      --shadow: 0 2px 8px rgba(217,119,6,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', -apple-system, sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+    .breadcrumb { font-size: 12px; color: var(--light); padding: 14px 16px 0; text-align: center; }
+    .breadcrumb a { color: var(--light); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--amber); }
+    .seo-section { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 1rem; }
+    .seo-section h1 { font-size: 1.7rem; margin: 1rem 0 0.5rem; line-height: 1.3; }
+    .seo-section h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; line-height: 1.3; }
+    .seo-section h2 .accent { color: var(--amber); }
+    .seo-section h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
+    .seo-section p { margin: 0.5rem 0; line-height: 1.75; color: #555; }
+    .seo-section ul, .seo-section ol { padding-left: 1.5rem; margin: 0.5rem 0; color: #555; }
+    .seo-section li { margin-bottom: 0.4rem; line-height: 1.6; }
+    .seo-section a { color: var(--amber); }
+    .seo-section img { max-width: 100%; height: auto; }
+    .answer-box { background: #fff; border: 2px solid var(--green); border-radius: 12px; padding: 1rem 1.1rem; margin: 1rem 0; box-shadow: var(--shadow); }
+    .answer-box .label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); display: block; margin-bottom: 0.3rem; }
+    .answer-box p { font-weight: 700; color: var(--text); margin: 0.2rem 0; }
+    .answer-box ol { margin: 0.4rem 0 0; }
+    .answer-box li { color: var(--text); font-weight: 600; }
+    .step-card { background: #FFFBF2; border: 1.5px solid #F0DFAE; border-radius: 10px; padding: 0.9rem 1rem; margin: 0.8rem 0; box-shadow: var(--shadow); }
+    .step-card .step-num { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: #FFF0D4; color: #B26A00; border-radius: 999px; padding: 0.12rem 0.6rem; margin-bottom: 0.4rem; }
+    .step-card strong { color: var(--text); display: block; margin-bottom: 0.3rem; }
+    .step-card img { width: 100%; height: auto; border-radius: 8px; border: 1.5px solid var(--border); display: block; margin: 0.5rem 0; }
+    .step-card .ts { font-size: 0.78rem; color: var(--light); margin-top: 0.3rem; }
+    .step-card .ts a { color: var(--amber); text-decoration: none; font-weight: 700; }
+    .disclaimer { font-size: 0.82rem; color: var(--light); font-style: italic; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.6rem 0 1rem; }
+    .verify-note { font-size: 0.85rem; background: #FFF8E6; border: 1px solid #F0DFAE; border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.6rem 0; color: #7A6420; }
+    .video-wrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16/9; margin: 0.8rem auto; }
+    .video-wrap .yt-facade { height: 100%; aspect-ratio: auto; }
+    .video-cap { font-size: 0.78rem; color: var(--light); text-align: center; margin: 0.2rem 0 0.8rem; }
+    .hero { width: 100%; height: auto; display: block; border-radius: 12px; border: 1.5px solid var(--border); margin: 0.8rem 0; }
+    .warn { background: #FFF4E5; border: 1.5px solid #F3C98B; border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.88rem; color: #7A4A08; margin: 0.8rem 0; }
+    .warn b { color: #8A3B00; }
+    .cta-box { margin: 1.2rem 0; padding: 0.9rem 1.1rem; background: #fff; border: 2px dashed var(--amber); border-radius: 12px; text-align: center; }
+    .cta-box p { margin: 0.2rem 0; font-weight: 700; color: var(--text); }
+    .cta-box a { color: var(--amber); font-weight: 800; text-decoration: none; }
+    .cta-box a:hover { text-decoration: underline; }
+    .seo-section details { margin: 0.6rem 0; padding: 0.6rem 0.9rem; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); }
+    .seo-section details[open] { border-color: var(--amber); }
+    .seo-section summary { cursor: pointer; font-weight: 800; line-height: 1.5; }
+    .seo-section summary:hover { color: var(--amber); }
+    .seo-section details p { margin-top: 0.5rem; }
+    .grid-note { font-size: 0.86rem; color: var(--light); margin: 0.4rem 0 0.8rem; }
+    .sudoku { width: 100%; max-width: 420px; margin: 0.8rem auto; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .sudoku td { width: 11.1%; aspect-ratio: 1/1; text-align: center; border: 1px solid #E3D3C0; color: #4A4038; font-weight: 700; }
+    .sudoku td:nth-child(3), .sudoku td:nth-child(6) { border-right: 2.5px solid #B8A38C; }
+    .sudoku tr:nth-child(3) td, .sudoku tr:nth-child(6) td { border-bottom: 2.5px solid #B8A38C; }
+    .item-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); }
+    .item-table th, .item-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); color: #555; vertical-align: top; }
+    .item-table th { background: #FFF6E8; color: #8A3B00; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .item-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 480px) { .seo-section h1 { font-size: 1.4rem; } .seo-section h2 { font-size: 1.2rem; } .item-table { font-size: 0.82rem; } }
+  </style>
+</head>
+<body>
+  <GameNav />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/rooms-and-exits/">Rooms &amp; Exits</a> &gt; Chapter 4 &gt; Level 5</nav>
+
+  <main class="seo-section">
+    <h1>Rooms &amp; Exits Chapter 4 Level 5 Walkthrough: Dino World</h1>
+
+    <p>Dino World is room <b>5 of 15</b> in Chapter 4, <i>Pharaoh's Bride</i>, and it is the biggest level in the chapter so far: a natural-history museum spread over <b>three connected halls</b> — a fossil hall with two mounted skeletons, an aquatic hall with a wall-sized aquarium and a plesiosaur in a shallow riverbed tank, and a cave room of stone pedestals at the back. A fourth space, an excavation dig site under a pterosaur model, is tucked behind the aquatic hall.</p>
+
+    <p>What makes this level different from the four before it is that it <b>hands you nothing for free</b>. Almost every reward is a physical object that has to be carried to a different room and used in a specific place: the magnet needs the aquarium, the key needs the glass case, the fossil bone needs the riverbed, the battery needs the tablet, the snake needs the monitor, and the two dinosaur figurines only matter on the pedestals at the very end. The clue that ties the ending together — the photo on the <b>CD case</b> — is picked up in the first minute.</p>
+
+    <div class="disclaimer">Unofficial fan-made guide. Not affiliated with Webelinx Games, the developer of Rooms &amp; Exits: Escape Room Games.</div>
+
+    <div class="verify-note">Rebuilt frame by frame at one frame per second from the <b>full 10:17 run</b> (621 frames, 1080p). The numbers on this page were each read more than once: the keypad code <b>5 3 7 2</b> is read off four consecutive frames as it is typed (5 → 53 → 537 → 5372); the sudoku grid is transcribed in full and <b>checked</b> — every row, column and box holds 1-9 exactly once, which is not something a bad read produces; and the plaque under the turtle shells reads <b>N · SE · W</b> in two independent high-zoom passes. Where a read could not be settled it is written up at the bottom instead of being guessed.</div>
+
+    <LevelSelector chapter={4} current={5} variant="jump" label="Chapter 4 · Pharaoh's Bride" />
+
+    <div class="answer-box">
+      <span class="label">Quick answer</span>
+      <p>Dino World is room 5 of 15 in Chapter 4. The wall keypad wants <b>5372</b>. The sarcophagus opens on the symbols from the folded paper; the aquarium gives up the <b>Key</b> to the magnet; the turtle shells follow the <b>N · SE · W</b> plaque; and the level ends by matching the two figurines to the photo on the <b>CD case</b>.</p>
+      <ol>
+        <li>Take the <b>Magnet</b> from the low display case (<b>0:08</b>) and the <b>Piece of paper</b> from the second one (<b>0:21</b>).</li>
+        <li>Open the wooden <b>sarcophagus</b> by setting its four symbol dials to the paper (<b>0:32–0:44</b>). Inside: the <b>CD case</b>.</li>
+        <li>In the aquatic hall, use the <b>Magnet</b> on the aquarium to fish out the <b>Key</b> (<b>1:06</b>).</li>
+        <li>Take the rolled <b>scroll</b> from the rock niche by the waterfall (<b>1:26</b>) and open the glass case with the Key for the <b>pouch of coloured stones</b>.</li>
+        <li>Solve the <b>3x3 sliding-tile</b> plesiosaur to win a <b>Dinosaur figurine</b> (<b>2:13</b>).</li>
+        <li>Turn the three <b>turtle shells</b> to <b>N · SE · W</b> to open the table's compartment: <b>Fossil bone</b> (<b>2:50</b>).</li>
+        <li>Put the bone in the <b>riverbed tank</b> — you get a <b>Battery</b> (<b>3:12</b>) and a second <b>Dinosaur figurine</b> (<b>3:15</b>).</li>
+        <li>Feed the Battery to the <b>tablet</b> and clear its arrow grid: <b>Crumpled paper</b> (<b>3:57</b>).</li>
+        <li>Finish the <b>paint-by-numbers</b> whiteboard with the coloured stones: the floor panel opens on a <b>Snake</b> (<b>5:16</b>).</li>
+        <li>Connect the Snake to the <b>excavation monitor</b> and solve the <b>9x9 sudoku</b> (<b>5:48–8:36</b>).</li>
+        <li>Type <b>5372</b> into the wall keypad (<b>8:48</b>), then set the two figurines on the pedestals to match the <b>CD case</b> photo. <b>LEVEL COMPLETED!</b> at <b>10:16</b>.</li>
+      </ol>
+    </div>
+
+    <div class="video-wrap">
+      <div class="yt-facade" data-yt="hbSsnvYxOEs" data-title="Rooms &amp; Exits Level 5 Dino World Walkthrough Chapter 4"
+           role="button" tabindex="0" aria-label="Play video: Rooms &amp; Exits Level 5 Dino World walkthrough">
+        <img src="https://i.ytimg.com/vi/hbSsnvYxOEs/maxresdefault.jpg"
+             alt="Rooms and Exits Chapter 4 Level 5 Dino World walkthrough video" loading="lazy" decoding="async" width="1280" height="720"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hbSsnvYxOEs/hqdefault.jpg'">
+      </div>
+    </div>
+    <p class="video-cap">The Dino World run used for every frame on this page.</p>
+
+    <img class="hero" src="/rooms-and-exits/c4l5-dino-hall.jpg" alt="Rooms and Exits Chapter 4 Level 5 Dino World: the entrance hall with a bipedal dinosaur skeleton on a plinth at the left, a long coffin-shaped display in the middle, a whiteboard drawing of a long-necked dinosaur behind a red velvet rope, and two glass display cases" width="1200" height="675" />
+
+    <h2>What this level actually is<span class="accent">.</span></h2>
+    <p>The hall you spawn in is a museum floor: a <b>bipedal skeleton</b> on a low plinth to the left, a <b>long wooden sarcophagus-shaped display</b> in the middle with a band of four round dials across its lid, a <b>whiteboard</b> with a black-and-white drawing of a sauropod behind a red velvet rope on the right wall, and two low glass cases with pickups. Grey stone walls, a sand-coloured floor, and red rope barriers keep you on the path.</p>
+
+    <p>Through the archway is the <b>aquatic hall</b>, and it is the centre of gravity of the level. A wall-sized aquarium full of fish fills the back wall; a long shallow tank runs along the front with a plesiosaur skeleton lying in it; a low table holds the <b>three turtle shells</b>; a second table holds driftwood and a snakeskin; a sunken rock niche beside a waterfall hides the scroll; and two glass-fronted cases wait to be opened. A second archway at the back leads to the <b>dig site</b> — a pterosaur model, scattered bones, and a monitor on a stand — and a stone corridor leads to the <b>cave room</b> with three pedestals.</p>
+
+    <p>The level's joke is that the two dinosaur skeletons in the first hall are scenery. Nothing on them opens, and the plinth under the bipedal one only carries a pickup. Every mechanism in Dino World is on a wall, in a case, or under a lid.</p>
+
+    <h2>The map: what is where<span class="accent">.</span></h2>
+    <p>Everything we could identify and what it is for. Timestamps are video time.</p>
+    <table class="item-table">
+      <thead><tr><th>Object</th><th>Where</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Low display case</td><td>Entrance hall, left of the sarcophagus</td><td>Holds the <b>Magnet</b> (0:08). The label reads <i>Magnet</i>: a red-and-blue horseshoe magnet.</td></tr>
+        <tr><td>Second low case</td><td>Entrance hall, right side</td><td>Holds the <b>Piece of paper</b> (0:21) — a folded sheet with simple symbol marks drawn on it.</td></tr>
+        <tr><td>Wooden sarcophagus</td><td>Entrance hall, centre</td><td>Four-dial symbol lock across the lid; matched to the paper and opened at <b>0:44</b>. Contains the <b>CD case</b>.</td></tr>
+        <tr><td>Whiteboard</td><td>Entrance hall, right wall</td><td>Paint-by-numbers sauropod with numbered regions. Painted with the coloured stones; opens the floor panel on a <b>Snake</b> (5:16).</td></tr>
+        <tr><td>Aquarium</td><td>Aquatic hall, back wall</td><td>Use the <b>Magnet</b> on it to pull out the <b>Key</b> (1:06).</td></tr>
+        <tr><td>Riverbed tank</td><td>Aquatic hall, front</td><td>Shallow tank with a plesiosaur skeleton. Takes the <b>Fossil bone</b>; pays out the <b>Battery</b> (3:12) and a figurine (3:15).</td></tr>
+        <tr><td>Turtle-shell table</td><td>Aquatic hall, left</td><td>Three shells (green / gold / brown) that turn in place, plus a plaque reading <b>N · SE · W</b>. Reward: <b>Fossil bone</b> (2:50).</td></tr>
+        <tr><td>Tablet</td><td>Aquatic hall</td><td>Handheld grid device with arrow buttons. Takes the <b>Battery</b>; reward <b>Crumpled paper</b> (3:57).</td></tr>
+        <tr><td>Glass case</td><td>Aquatic hall, by the waterfall</td><td>Opened with the <b>Key</b>; hands over a cloth <b>pouch</b> of coloured stones — the paint palette for the whiteboard.</td></tr>
+        <tr><td>Rock niche</td><td>Aquatic hall, beside the waterfall</td><td>Holds the rolled <b>scroll</b> (1:26). The characters call it <i>The Book of the Dead</i>.</td></tr>
+        <tr><td>Excavation monitor</td><td>Dig site, on a stand</td><td>Takes the <b>Snake</b>; boots into the <b>9x9 sudoku</b>.</td></tr>
+        <tr><td>Wall keypad</td><td>Aquatic hall, stone corridor side</td><td>Brown case with a display and 0-9 keys. The run types <b>5372</b> (8:48).</td></tr>
+        <tr><td>Stone pedestals</td><td>Cave room, back</td><td>Three pedestals. Middle holds a fixed green figure; the two outer ones take the <b>Dinosaur figurines</b>. Match the CD case photo to finish.</td></tr>
+        <tr><td>CD case</td><td>Inventory, from the sarcophagus</td><td>Cover photo of the three figurines with their facing directions — the answer key for the pedestals.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Step by step<span class="accent">.</span></h2>
+    <p>The order below follows the recording. Timestamps are video time; the links jump to the matching second.</p>
+
+    <div class="step-card">
+      <span class="step-num">Step 1 · 0:04</span>
+      <strong>Read the hall before you touch it</strong>
+      The run opens on a wide shot and waits there for a few seconds. Count what is interactive: the bipedal skeleton's plinth, the two low glass cases, the sarcophagus in the middle, the whiteboard on the right wall, and the two arches. The skeletons themselves never take an input — the first thing worth doing is stripping the two low cases, because both of their pickups are used within the first ninety seconds of the level.
+      <img src="/rooms-and-exits/c4l5-dino-hall.jpg" alt="The Dino World entrance hall in Rooms and Exits Chapter 4 Level 5, with a bipedal skeleton on a plinth, the wooden sarcophagus display, a whiteboard dinosaur drawing and two glass cases" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=4s" target="_blank" rel="noopener">0:04</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 2 · 0:08 · the magnet</span>
+      <strong>First pickup: the Magnet</strong>
+      The left-hand low case holds a red-and-blue horseshoe magnet, and the game labels it plainly as <b>Magnet</b>. It is the only magnet in the level, and its target is two rooms away — nothing in the entrance hall reacts to it. Take it and move on.
+      <img src="/rooms-and-exits/c4l5-magnet.jpg" alt="The Magnet pickup in Dino World: a red and blue horseshoe magnet floating above the display case with the label Magnet" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=8s" target="_blank" rel="noopener">0:08</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 3 · 0:21 · the paper</span>
+      <strong>Second pickup: the Piece of paper</strong>
+      The second case gives you a folded sheet drawn with simple marks — the run opens the inventory at <b>0:21</b> and the label reads <b>Piece of paper</b>. Those marks are the sarcophagus code. Note that the paper is kept in the inventory for the rest of the level even after the lid is open; the game never takes it back.
+      <img src="/rooms-and-exits/c4l5-paper.jpg" alt="The inventory in Dino World showing the Piece of paper selected, with three simple symbols drawn on it, next to the Magnet slot" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=21s" target="_blank" rel="noopener">0:21</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 4 · 0:32 · the four-dial lock</span>
+      <strong>The sarcophagus lid: four dials, four symbols</strong>
+      The lid carries a band with <b>four round dials</b>, each cycling through a set of carved symbols: in the recording the four windows hold a mushroom-shaped mark, a vertical wavy line, an upright rectangle and a horseshoe. Tapping a dial rotates it one symbol at a time, and a dial lights up blue when its symbol matches. Work left to right off the paper, and the last dial snaps into place at about <b>0:40</b>.
+      <img src="/rooms-and-exits/c4l5-symbol-lock.jpg" alt="The four-dial symbol lock on the wooden sarcophagus in Dino World, with each dial showing a carved pictogram" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=32s" target="_blank" rel="noopener">0:32</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 5 · 0:45 · what is inside</span>
+      <strong>The lid swings back on a CD case</strong>
+      The lid opens on its hinge and the pickup is a <b>CD case</b> — a clear plastic case whose cover is a picture of three cartoon dinosaurs on a blue background. This is the most important item in the level and the easiest to dismiss: it is not a disc to play anywhere, it is the <b>reference photo</b> for the pedestal puzzle in the last room. Nothing in the level ever asks you to combine it with anything, so it will still be sitting in the inventory when you finish.
+      <img src="/rooms-and-exits/c4l5-sarcophagus.jpg" alt="The opened wooden sarcophagus in Dino World with the lid swung back, revealing the pickup inside" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=45s" target="_blank" rel="noopener">0:45</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 6 · 1:03 · the aquarium</span>
+      <strong>Use the Magnet on the tank</strong>
+      Through the first archway is the aquatic hall. Walk up to the wall aquarium and hold the magnet against the glass: something small and metal lifts off the bottom of the tank and drifts to the front. The run does this at about <b>1:03</b> and the item surfaces a few seconds later.
+      <img src="/rooms-and-exits/c4l5-aquarium-magnet.jpg" alt="Using the Magnet on the wall aquarium in the Dino World aquatic hall, with fish and a large aquatic reptile visible behind the glass" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=63s" target="_blank" rel="noopener">1:03</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 7 · 1:06 · the key</span>
+      <strong>Second pickup: the Key</strong>
+      The game hands it over as <b>Key</b> — a small silver key with a round bow. There is exactly one key in this level, and exactly one locked container that it fits, so if the key is in your inventory the glass case in the corner by the waterfall is the next stop.
+      <img src="/rooms-and-exits/c4l5-key.jpg" alt="The Key pickup in Dino World: a small silver key floating in front of the aquarium with the label Key" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=66s" target="_blank" rel="noopener">1:06</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 8 · 1:26 · the scroll</span>
+      <strong>The rock niche beside the waterfall</strong>
+      Tucked into a sunken rock shelf beside the waterfall is a rolled parchment. Picking it up triggers a dialogue beat: one of the characters reads the title and says <i>"The Book of the Dead? That sounds rather gloomy…"</i>. The scroll is never used on a lock in this run — treat it as story, not as a key item — but it does mark the corner where the locked glass case sits.
+      <img src="/rooms-and-exits/c4l5-scroll.jpg" alt="The rolled scroll in the rock niche beside the waterfall in Dino World, with a dialogue box at the bottom of the screen" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=86s" target="_blank" rel="noopener">1:26</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 9 · 1:35 · the case and the pouch</span>
+      <strong>The Key opens the glass case; the case holds the palette</strong>
+      The case gives up a cloth <b>pouch</b>, and the pouch is what carries the level's paint palette: open the inventory and the pouch's slot shows a heap of coloured stones inside. Every colour used on the whiteboard comes out of this bag, so if you have not opened the case yet, the numbered dinosaur is a dead end no matter how many regions you tap.
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=95s" target="_blank" rel="noopener">1:35</a> (inventory view)</div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 10 · 1:49 · the sliding tile</span>
+      <strong>A 3x3 plesiosaur in nine squares</strong>
+      On the wall of the aquatic hall is a framed <b>3x3 sliding-tile puzzle</b> with one empty square and a picture of a long-necked marine reptile spread across the tiles. The run shuffles it from <b>1:49</b> and has it finished at about <b>2:20</b>. Solve it as a normal fifteen-puzzle: build the outer ring first and rotate the last three tiles into place.
+      <img src="/rooms-and-exits/c4l5-tile-puzzle.jpg" alt="The 3x3 sliding-tile puzzle in Dino World showing the skeleton of a long-necked marine reptile across nine squares" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=109s" target="_blank" rel="noopener">1:49</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 11 · 2:13 · first figurine</span>
+      <strong>Reward: a Dinosaur figurine</strong>
+      The completed tile picture pays out a <b>Dinosaur figurine</b> — the tall, long-necked green one — with the label spelled out on screen. This is figurine number one of the two you will carry to the pedestals.
+      <img src="/rooms-and-exits/c4l5-figurine.jpg" alt="The Dinosaur figurine reward in Dino World: a green long-necked dinosaur model on a wooden base with the label Dinosaur figurine" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=134s" target="_blank" rel="noopener">2:13</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 12 · 2:24 · the three shells</span>
+      <strong>Three turtle shells and a plaque that reads N · SE · W</strong>
+      The low table in the aquatic hall holds three turtle shells — <b>green</b> on the left, <b>gold</b> in the middle, <b>brown</b> on the right — and each one <b>rotates in place</b> when you tap it. Under the left shell is a small metal plaque stamped <b>N · SE · W</b>. That is the whole puzzle: set the three shells to those three headings, in that left-to-right order. There is no compass rose printed on the shells themselves, so judge each heading off the shell's long axis and check the plaque again after every turn.
+      <img src="/rooms-and-exits/c4l5-turtle-shells.jpg" alt="The three turtle shells on their display table in Dino World, green, gold and brown, with the N SE W plaque visible below" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=144s" target="_blank" rel="noopener">2:24</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 13 · 2:50 · the fossil bone</span>
+      <strong>Reward: a Fossil bone</strong>
+      With the three shells set, a compartment in the display opens and the pickup is a <b>Fossil bone</b> — a single long bone with a knobbed end, roughly the size of a forearm. It is not inventory decoration: the riverbed tank in the same room has an empty socket waiting for it.
+      <img src="/rooms-and-exits/c4l5-fossil-bone.jpg" alt="The Fossil bone pickup in Dino World, a long bone floating in front of the display with the label Fossil bone" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=170s" target="_blank" rel="noopener">2:50</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 14 · 3:10 · the riverbed</span>
+      <strong>The bone goes into the plesiosaur tank, and the exhibit pays twice</strong>
+      The long shallow tank along the front of the aquatic hall holds a plesiosaur skeleton lying half in the water. Drop the <b>Fossil bone</b> into its socket: the skeleton settles, the exhibit reacts, and two pickups follow in quick succession — a <b>Battery</b> at <b>3:12</b> and a second <b>Dinosaur figurine</b> at about <b>3:15</b>, this one a squat green theropod with red markings and an open mouth. That is figurine number two. The battery is the blue-and-yellow block that powers the tablet.
+      <img src="/rooms-and-exits/c4l5-battery.jpg" alt="The Battery pickup in Dino World: a blue and yellow battery floating in front of the dinosaur exhibit with the label Battery" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=192s" target="_blank" rel="noopener">3:12</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 15 · 3:26 · the tablet</span>
+      <strong>The arrow grid on the tablet</strong>
+      The handheld tablet takes the <b>Battery</b> and lights up: a grid of green and grey squares with arrow buttons on its frame. The arrows shift rows and columns — each press slides a whole line one cell and wraps the end around — and the goal is to gather the green squares into one connected shape. The run needs about half a minute of shuffling and finishes at roughly <b>3:55</b>.
+      <img src="/rooms-and-exits/c4l5-tablet.jpg" alt="The tablet puzzle in Dino World with a grid of green and grey squares and arrow buttons along the frame, battery icon on the right" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=206s" target="_blank" rel="noopener">3:26</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 16 · 3:57 · the crumpled paper</span>
+      <strong>Reward: a Crumpled paper</strong>
+      The tablet pays out a <b>Crumpled paper</b>. Be warned: in this run it is collected and then <b>never used</b> — no lock in the level takes it, and it stays in the inventory to the end. Do not stall on it looking for a wall to flatten it against.
+      <img src="/rooms-and-exits/c4l5-crumpled-paper.jpg" alt="The Crumpled paper selected in the Dino World inventory with the label Crumpled paper below it" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=237s" target="_blank" rel="noopener">3:57</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 17 · 4:05 · the whiteboard</span>
+      <strong>Paint by numbers, with stones instead of paint</strong>
+      The whiteboard in the entrance hall is a numbered line drawing: a long-necked dinosaur standing in front of a volcano, with each region carrying a small number. Open the pouch from the inventory, pick a coloured stone, and tap the matching regions. The run fills the body and legs in green, the head and neck in a lighter green, the volcano in red, and the sky in purple-blue, with the ground a pale blue.
+      <img src="/rooms-and-exits/c4l5-whiteboard.jpg" alt="The numbered dinosaur drawing on the whiteboard in Dino World, with small numbers marking each region of the body, volcano, sky and ground" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=246s" target="_blank" rel="noopener">4:05</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 18 · 4:29 · the palette</span>
+      <strong>Where the colours come from</strong>
+      The coloured stones sit in piles on the table beside the whiteboard, and they are the same stones that came out of the pouch. Six colours are in play in this run — green, pale green, red, purple-blue, pale blue and a grey — and each pile can be reused as often as you like, so there is nothing to conserve. The board is finished at roughly <b>5:08</b>.
+      <img src="/rooms-and-exits/c4l5-palette.jpg" alt="The colour palette in Dino World: piles of coloured stones on the table beside the whiteboard" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=269s" target="_blank" rel="noopener">4:29</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 19 · 5:16 · the snake</span>
+      <strong>Reward: a Snake (it is a cable)</strong>
+      When the last region is coloured the floor panel beside the whiteboard slides back and the pickup is labelled <b>Snake</b> — a coiled black cable rather than an animal. Its home is the dig site behind the aquatic hall, where a monitor sits on a stand with nothing to power it.
+      <img src="/rooms-and-exits/c4l5-snake.jpg" alt="The Snake pickup in Dino World: a coiled black cable on the floor with the label Snake" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=316s" target="_blank" rel="noopener">5:16</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 20 · 5:48 · the sudoku</span>
+      <strong>The excavation monitor, and the level's longest puzzle</strong>
+      Connect the Snake at the dig site and the monitor boots into a <b>9x9 sudoku</b>. The run spends almost three minutes on it — a number pad of 1 to 9 sits to the right, and the screen nudges you with <i>"Seems incomplete."</i> until the last cell is filled. This is the grid it leaves behind; every row, column and box holds 1-9 exactly once:
+      <table class="sudoku" aria-label="Completed sudoku grid from the Dino World excavation monitor">
+        <tbody>
+          <tr><td>3</td><td>1</td><td>2</td><td>5</td><td>6</td><td>7</td><td>9</td><td>4</td><td>8</td></tr>
+          <tr><td>8</td><td>7</td><td>6</td><td>2</td><td>9</td><td>4</td><td>3</td><td>5</td><td>1</td></tr>
+          <tr><td>9</td><td>5</td><td>4</td><td>3</td><td>8</td><td>1</td><td>2</td><td>7</td><td>6</td></tr>
+          <tr><td>1</td><td>4</td><td>8</td><td>6</td><td>2</td><td>3</td><td>5</td><td>9</td><td>7</td></tr>
+          <tr><td>6</td><td>3</td><td>9</td><td>8</td><td>7</td><td>5</td><td>1</td><td>2</td><td>4</td></tr>
+          <tr><td>7</td><td>2</td><td>5</td><td>4</td><td>1</td><td>9</td><td>6</td><td>8</td><td>3</td></tr>
+          <tr><td>4</td><td>8</td><td>3</td><td>1</td><td>5</td><td>2</td><td>7</td><td>6</td><td>9</td></tr>
+          <tr><td>5</td><td>6</td><td>7</td><td>9</td><td>3</td><td>8</td><td>4</td><td>1</td><td>2</td></tr>
+          <tr><td>2</td><td>9</td><td>1</td><td>7</td><td>4</td><td>6</td><td>8</td><td>3</td><td>5</td></tr>
+        </tbody>
+      </table>
+      <p class="grid-note">The given cells are small on a 1080p capture, so use this as a check rather than a fill-in sheet: it is the state the run leaves on the screen.</p>
+      <img src="/rooms-and-exits/c4l5-sudoku.jpg" alt="The 9x9 sudoku on the excavation monitor in Dino World with the number pad 1 to 9 beside it" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=348s" target="_blank" rel="noopener">5:48</a></div>
+    </div>
+
+    <InContentAd />
+
+    <div class="step-card">
+      <span class="step-num">Step 21 · 8:48 · the keypad</span>
+      <strong>5372, typed into the wall keypad</strong>
+      Back in the aquatic hall, the brown keypad on the stone wall takes a four-digit code. The run enters <b>5</b>, then <b>3</b>, then <b>7</b>, then <b>2</b> — the display reads 5, 53, 537, 5372 across four consecutive frames, so the number is not a guess from a single blurred screen shot. The panel clears and the way to the back of the level opens.
+      <img src="/rooms-and-exits/c4l5-keypad.jpg" alt="The wall keypad in Dino World with the digits 5372 lit on its display, above 0-9 keys and arrow buttons" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=528s" target="_blank" rel="noopener">8:48</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 22 · 9:12 · the pedestals</span>
+      <strong>The last lock: match the CD case photo</strong>
+      The cave room at the back holds <b>three stone pedestals</b>. The middle one already carries a squat green quadruped; the two outer ones are empty and take your two <b>Dinosaur figurines</b>. Open the inventory, examine the <b>CD case</b>, and copy its cover: the green-and-red theropod on the <b>left</b>, facing <b>right</b>; the fixed quadruped in the <b>middle</b>, facing <b>left</b>; the long-necked sauropod on the <b>right</b>, facing <b>left</b>. Each figure rotates on its base when tapped, so set the facing first and the order second.
+      <img src="/rooms-and-exits/c4l5-podiums.jpg" alt="The three stone pedestals in the Dino World cave room with the green theropod on the left, the squat quadruped in the middle and the long-necked sauropod on the right" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=557s" target="_blank" rel="noopener">9:17</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 23 · 10:16 · the card</span>
+      <strong>LEVEL COMPLETED!</strong>
+      With the three figures set the camera pulls back and the level ends on the completion card: <b>+50</b> coins, a ten-segment efficiency bar, and <b>Time 29:33</b>. The same screen then offers the <b>Reward! 300</b> panel — the piggy-bank pitch about banking coins for later — which is a store prompt, not another puzzle.
+      <img src="/rooms-and-exits/c4l5-level-complete.jpg" alt="The LEVEL COMPLETED screen in Rooms and Exits Chapter 4 Level 5 Dino World with the +50 coin reward, efficiency bar and time on the clock" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=hbSsnvYxOEs&t=616s" target="_blank" rel="noopener">10:16</a></div>
+    </div>
+
+    <h2>Three things that waste time in Dino World<span class="accent">.</span></h2>
+    <p><b>You hunt for a place to use the scroll.</b> The scroll is story. The characters read its title out loud and the item stays in the inventory, but no mechanism in this level accepts it. Its only real function is marking the corner where the locked glass case sits.</p>
+    <p><b>You try to flatten the Crumpled paper.</b> Same story: the tablet gives it to you at 3:57 and nothing ever takes it. The level ends with it still in your bag.</p>
+    <p><b>You treat the rise in difficulty as a missing item.</b> The sudoku is genuinely long — nearly three minutes of the run — and players often break off to look for another clue to shorten it. There is no shortcut in the level: the monitor wants the whole grid, and the keypad code only becomes available afterwards.</p>
+
+    <h2>Where Dino World sits in Chapter 4<span class="accent">.</span></h2>
+    <p>Chapter 4 is <i>Pharaoh's Bride</i> and runs <b>15 rooms</b>. Dino World is room <b>5 of 15</b>, between <a href="/rooms-and-exits/chapter-4-level-4/">Planetarium</a> and Aeronautics Museum. Where Planetarium was one dome plus one study, this one is four spaces stitched together — and the first level in the chapter where items have to travel between rooms to be used.</p>
+    <p>It is also the first level in the chapter with a <b>real sudoku</b> at its centre. If you like the logic-puzzle half of the site more than the escape-room half, this is effectively a puzzle page hiding inside a walkthrough: <a href="/meowdoku/">Meowdoku</a> and <a href="/">Shikaku</a> are the same kind of grid reasoning.</p>
+
+    <LevelSelector chapter={4} current={5} compact={true} label="Chapter 4 · Pharaoh's Bride" />
+
+    <div class="cta-box">
+      <p>Previous room: <a href="/rooms-and-exits/chapter-4-level-4/">Chapter 4 Level 4 — Planetarium</a></p>
+      <p>Next room: Chapter 4 Level 6 — Aeronautics Museum <span style="color:#9C8B7B">(guide in progress)</span></p>
+      <p>Back to: <a href="/rooms-and-exits/">All Rooms &amp; Exits walkthroughs</a></p>
+    </div>
+
+    <h2>Frequently asked questions<span class="accent">.</span></h2>
+    {faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p set:html={f.a} />
+      </details>
+    ))}
+
+    <h2>What this page could not verify<span class="accent">.</span></h2>
+    <div class="warn">
+      Five things, stated plainly so you know which parts of this page are reads and which are reconstruction.
+      <br><br>
+      <b>1. The sarcophagus has four dials, the paper shows three marks.</b> The lock is fully legible in the recording: four windows, four symbols, and the left-to-right order is clear. The paper is only ever seen inside the inventory at 0:21, and our best read of its drawing is <b>three</b> simple marks. The fourth dial's clue is not visible anywhere in this capture. If the third dial refuses to line up, the fourth mark may be folded under — open the paper's inventory view at full size on your own device before brute-forcing the dials.
+      <br><br>
+      <b>2. What the Key actually opens, frame to frame.</b> The run picks up the Key at 1:06, walks the corner by the waterfall, and the next time the inventory is opened the <b>pouch</b> is in it. The camera cuts during the key-to-case moment, so the page describes the case as the only locked container in that corner, not as a witnessed unlock.
+      <br><br>
+      <b>3. What the keypad unlocks.</b> The digits are beyond doubt — 5, 53, 537, 5372 across four frames — but the camera cuts to the room immediately after the entry. Nothing on screen shows the panel's latch releasing, and the run simply walks to the cave room afterwards, so the page says "the way opens" rather than naming the mechanism.
+      <br><br>
+      <b>4. Where 5372 comes from.</b> The sudoku is the last thing solved before the keypad, but no frame shows the game stating the code. The grid we print is checked to be a legal solution, and the four digits are printed exactly as typed; the derivation itself is not in this capture, and the clue cells are too small on a 1080p recording to read reliably.
+      <br><br>
+      <b>5. The turtle shells' final headings.</b> The plaque reading <b>N · SE · W</b> is clear in two independent passes, and the shells visibly turn in place, but there is no compass rose on the shells themselves, so this page prints the plaque and the left-to-right order and does not claim exact final angles.
+    </div>
+  </main>
+  <AdSlot />
+  <SideAd />
+</body>
+</html>
