@@ -171,6 +171,8 @@ krillion 词族 KWP 实测（US）：`krillion` 10 万-100 万（年同比 +99,9
 
 - **T1 组合会直接长进我站主场，品类核对应每月做一次（2026-11-15 首见 Killer Sudoku）**：`easy.killer.sudoku.puzzle.solver.free` = **Killer Sudoku - Sudoku Puzzles，Play 5M+ / iOS 26,691 评分 / 11-10 更新**，且**不在 dev 页 20 app 列表里**（off-page 第 8 例实证）。Killer Sudoku（数独 + 区域和）与 `/kakuro/`·`/kenken/`·murdoku 同族。词级实测：`killer sudoku` **US 40,500/mo、12 个月 40.5K–49.5K 横盘（无爬升）**、competition LOW(1)、CPC $3.55；`killer sudoku solver` **320/mo 横盘** ⇒ 按 11-12 判据（solver 意图 <1K 不做 solver/攻略页；play 意图才可能承接）**不建页**；play 意图词 `killer sudoku online` 因上游 500 未测到——**补测前任何「做 killer sudoku 页」提案不成立**。
 
+- **周一巡查顺序要倒过来：Play 搜索名枚举 > 逐包 details 装桶 > iTunes 全量 > dev 页（2026-11-30 实证 iTunes 会漏新 app）**：Oakever 新作 **Rolling Rings**（`com.oakever.ring`，iOS 2026-11-19 上架、Play 10K+ / 4.9★ / 801 评 / Updated 11-25）**不在 `term=Oakever` 的 46 条 iTunes 结果里**（新 app 的 sellerName 索引滞后），靠 `term=rolling rings` 与 Play 搜索才查到；同轮 Play 搜索还挖出 `com.oakever.shikaku` = **MeowBlock!（Play 50K+ / 4.4★ / 868 评 / Updated 07-24，og:desc「Healing Cat Logic Puzzle」= 猫主题 Shikaku，Android-only）** 与 Color Aura（1M+，10-20 更新）/ Zen Color（5M+，11-24 更新）两个从未入库的包。⇒ 巡查顺序：① `play.google.com/store/search?q=<开发者>&c=apps` 枚举包名（最全）→ ② 逐包 details 读 installs 桶 / Updated / 评分 → ③ iTunes `term=<开发者>` 做 releaseDate 交叉（会漏，只作补充）→ ④ dev 页 20-app 列表只当兜底。**「iTunes N 条无新品」不再算无新品证据。**
+
 ## 历史背景
 
 2026-10-10 品类反推首次实战（用户发起「从大品类游戏反推监控哪些移动开发者」）。同日发现 arrows puzzle（进 NEWWORD-LEDGER，已 deployed）。cron 新词雷达 job 1329cf1d31a5 **已恢复运行（2026-10-10 深夜用户决策，每 180 分钟一轮，prompt 含 T1 品牌词族监控）**；发现层三路：① 品类反推（本 SOP，供给侧）② 哥飞 web.cafe 数据服务（限免期内评估中，搜索侧）③ cron 雷达（每 3h 轮换词根扫描），**分工与互补关系以 `NEWWORD-LEDGER.md` 头部的「发现层分工」表为准**（兄弟会话在维护哥飞新词服务的记录侧，本档案管移动端供给侧，两侧词级产出统一落台账防重复挖）。
