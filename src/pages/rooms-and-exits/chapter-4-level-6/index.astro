@@ -1,0 +1,475 @@
+---
+import SEOHead from '../../../components/SEOHead.astro';
+import GameNav from '../../../components/GameNav.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import SideAd from '../../../components/SideAd.astro';
+import InContentAd from '../../../components/InContentAd.astro';
+import LevelSelector from '../../../components/LevelSelector.astro';
+
+const title = "Rooms & Exits Chapter 4 Level 6 Walkthrough: Aeronautics Museum";
+const description = "Rooms & Exits Chapter 4 Level 6 Aeronautics Museum walkthrough: the exhibit hall and the pilot's lounge, the red three-dial panel that settles on 187, the charging station, the shape panel that holds 5 3 2, the six-wire junction box, the 4x3 model-plane shelf and the Aeronautics card reader that ends the level. Every printed number was read more than once.";
+
+const faq = [
+  {
+    q: "How long is Aeronautics Museum, chapter 4 level 6?",
+    a: "The run used for this page is <b>9:21</b> of footage and the LEVEL COMPLETED card prints <b>Time 22:22</b>. As in the rest of Rooms &amp; Exits the clock keeps running while you stand still or read the inventory, so the card's time is session time, not solving time.",
+  },
+  {
+    q: "What is the code on the red three-dial panel?",
+    a: "<b>187</b>. The panel starts at <b>000</b>, the run moves it through <b>100</b> and it sits on <b>187</b> across five consecutive frames, so the digits are not a single-frame guess. Above the dials are three round buttons — <b>blue</b> on the left, <b>green</b> in the middle, <b>purple</b> on the right — and they are a separate choice from the digits.",
+  },
+  {
+    q: "What are the numbers on the shape panel?",
+    a: "The panel shows outlined shapes each holding a digit, and the set the run leaves on screen reads <b>5</b>, <b>3</b>, <b>2</b>, above a strip of <b>0-9</b> keys with an <b>X</b> at the end. It is a shape-to-number conversion puzzle, not a free number pad: the digits you type are the ones the shapes are telling you.",
+  },
+  {
+    q: "How do I open the model-plane shelf puzzle?",
+    a: "The tall open shelf in the exhibit hall holds <b>twelve</b> model jets in <b>four rows of three</b>. When the run leaves it at about <b>8:31</b> the rows read <b>yellow / yellow / yellow</b>, then <b>green / blue / blue</b>, then <b>blue / red / red</b>, then <b>green / red / green</b>. That arrangement is the state the recording ends on, so use it as a target, not as a single correct answer.",
+  },
+  {
+    q: "What do I do with the ID card?",
+    a: "The <b>ID card</b> — a lanyard badge with a photo and a printed band that reads like a qualification card — is picked up at about <b>7:01</b> and kept to the end. The last thing the run touches is the wall reader beside the green <b>EXIT</b> door, whose screen is branded <b>Aeronautics</b> and which has a card slot at the bottom.",
+  },
+  {
+    q: "What is the Keycard for?",
+    a: "The <b>Keycard</b> is the third and last card-type item: a blue card with a white aircraft printed on it. It is in the inventory at <b>9:12</b>, next to the ID badge and a folded blueprint, and the level ends a few seconds later at the exit reader.",
+  },
+  {
+    q: "How does the wire junction box work?",
+    a: "It is a matching puzzle: <b>six</b> coloured wires leave the left side of a metal panel and the same six colours arrive on the right — <b>red, blue, yellow, purple, green and black</b>. You reconnect each left-hand wire to the same colour on the right. The run spends roughly <b>90 seconds</b> on this panel (about 5:10 to 6:40), which makes it the longest single puzzle in the level.",
+  },
+  {
+    q: "What are the three framed pictures in the lounge?",
+    a: "Three frames on the lounge wall each hold a <b>5x5 grid</b> of squares: one filled in <b>blue</b>, one in <b>green</b>, one in <b>purple</b>. They read as a pattern clue rather than a lock — nothing in the level is tapped on the frames themselves.",
+  },
+  {
+    q: "What is the charging station in the lounge?",
+    a: "A wall panel with a small screen and one large <b>red button</b>. Pressing the button fills the screen's bar segment by segment: the first press lights the leftmost block, the next one the next, and the run ends with the bar fully <b>green</b>. Our capture is not clean enough to print how many segments the bar has, so count them on your own screen.",
+  },
+  {
+    q: "What is the four-aircraft tray?",
+    a: "A white display tray with four circular bases holding small aircraft: <b>three helicopters and one fixed-wing model</b>. It is a placement puzzle — the models are picked up and set on the bases — and it sits in the exhibit hall, not the lounge.",
+  },
+  {
+    q: "What is the red keypad with the three-pane readout?",
+    a: "A red-framed numeric keypad with a three-pane display above keys 0-9 and backspace / enter arrows. Our capture reads the panes inconsistently (the same crop yields different digits on different frames), so this page does not print a code for it — see the last section.",
+  },
+  {
+    q: "Do I need the QWERTY keyboard?",
+    a: "Yes, there is a full <b>QWERTY</b> keyboard with <b>four blank letter slots</b> above the keys. It wants a four-letter word. Our capture never gets a clean read of the finished word, so it is listed in the unverified section instead of being guessed.",
+  },
+  {
+    q: "What is the level's reward?",
+    a: "The completion card pays <b>+50</b> coins and prints <b>Time 22:22</b>. The same screen offers a second <b>Reward!</b> panel — the piggy-bank pitch about banking coins for later — which is a store prompt, not another puzzle.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") },
+  })),
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <SEOHead
+    title={title}
+    description={description}
+    canonical="/rooms-and-exits/chapter-4-level-6"
+    type="article"
+    breadcrumbTitle="Rooms & Exits Chapter 4 Level 6"
+  />
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style is:global>
+    :root {
+      --amber: #D97706; --cream: #FFFBF5; --green: #15803D;
+      --text: #3A2F28; --light: #9C8B7B; --border: #F2E4D4;
+      --shadow: 0 2px 8px rgba(217,119,6,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', -apple-system, sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+    .breadcrumb { font-size: 12px; color: var(--light); padding: 14px 16px 0; text-align: center; }
+    .breadcrumb a { color: var(--light); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--amber); }
+    .seo-section { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 1rem; }
+    .seo-section h1 { font-size: 1.7rem; margin: 1rem 0 0.5rem; line-height: 1.3; }
+    .seo-section h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; line-height: 1.3; }
+    .seo-section h2 .accent { color: var(--amber); }
+    .seo-section h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
+    .seo-section p { margin: 0.5rem 0; line-height: 1.75; color: #555; }
+    .seo-section ul, .seo-section ol { padding-left: 1.5rem; margin: 0.5rem 0; color: #555; }
+    .seo-section li { margin-bottom: 0.4rem; line-height: 1.6; }
+    .seo-section a { color: var(--amber); }
+    .seo-section img { max-width: 100%; height: auto; }
+    .answer-box { background: #fff; border: 2px solid var(--green); border-radius: 12px; padding: 1rem 1.1rem; margin: 1rem 0; box-shadow: var(--shadow); }
+    .answer-box .label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); display: block; margin-bottom: 0.3rem; }
+    .answer-box p { font-weight: 700; color: var(--text); margin: 0.2rem 0; }
+    .answer-box ol { margin: 0.4rem 0 0; }
+    .answer-box li { color: var(--text); font-weight: 600; }
+    .step-card { background: #FFFBF2; border: 1.5px solid #F0DFAE; border-radius: 10px; padding: 0.9rem 1rem; margin: 0.8rem 0; box-shadow: var(--shadow); }
+    .step-card .step-num { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: #FFF0D4; color: #B26A00; border-radius: 999px; padding: 0.12rem 0.6rem; margin-bottom: 0.4rem; }
+    .step-card strong { color: var(--text); display: block; margin-bottom: 0.3rem; }
+    .step-card img { width: 100%; height: auto; border-radius: 8px; border: 1.5px solid var(--border); display: block; margin: 0.5rem 0; }
+    .step-card .ts { font-size: 0.78rem; color: var(--light); margin-top: 0.3rem; }
+    .step-card .ts a { color: var(--amber); text-decoration: none; font-weight: 700; }
+    .disclaimer { font-size: 0.82rem; color: var(--light); font-style: italic; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.6rem 0 1rem; }
+    .verify-note { font-size: 0.85rem; background: #FFF8E6; border: 1px solid #F0DFAE; border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.6rem 0; color: #7A6420; }
+    .video-wrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16/9; margin: 0.8rem auto; }
+    .video-wrap .yt-facade { height: 100%; aspect-ratio: auto; }
+    .video-cap { font-size: 0.78rem; color: var(--light); text-align: center; margin: 0.2rem 0 0.8rem; }
+    .hero { width: 100%; height: auto; display: block; border-radius: 12px; border: 1.5px solid var(--border); margin: 0.8rem 0; }
+    .warn { background: #FFF4E5; border: 1.5px solid #F3C98B; border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.88rem; color: #7A4A08; margin: 0.8rem 0; }
+    .warn b { color: #8A3B00; }
+    .cta-box { margin: 1.2rem 0; padding: 0.9rem 1.1rem; background: #fff; border: 2px dashed var(--amber); border-radius: 12px; text-align: center; }
+    .cta-box p { margin: 0.2rem 0; font-weight: 700; color: var(--text); }
+    .cta-box a { color: var(--amber); font-weight: 800; text-decoration: none; }
+    .cta-box a:hover { text-decoration: underline; }
+    .seo-section details { margin: 0.6rem 0; padding: 0.6rem 0.9rem; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); }
+    .seo-section details[open] { border-color: var(--amber); }
+    .seo-section summary { cursor: pointer; font-weight: 800; line-height: 1.5; }
+    .seo-section summary:hover { color: var(--amber); }
+    .seo-section details p { margin-top: 0.5rem; }
+    .grid-note { font-size: 0.86rem; color: var(--light); margin: 0.4rem 0 0.8rem; }
+    .shelf { width: 100%; max-width: 420px; margin: 0.8rem auto; border-collapse: collapse; font-size: 0.86rem; }
+    .shelf td { text-align: center; padding: 0.35rem 0.2rem; border: 1px solid #E3D3C0; color: #4A4038; font-weight: 800; background: #fff; }
+    .shelf td.y { background: #FFF3C4; }
+    .shelf td.g { background: #D8F0DC; }
+    .shelf td.b { background: #D9E6FA; }
+    .shelf td.r { background: #FBDADA; }
+    .item-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); }
+    .item-table th, .item-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); color: #555; vertical-align: top; }
+    .item-table th { background: #FFF6E8; color: #8A3B00; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .item-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 480px) { .seo-section h1 { font-size: 1.4rem; } .seo-section h2 { font-size: 1.2rem; } .item-table { font-size: 0.82rem; } .shelf { font-size: 0.78rem; } }
+  </style>
+</head>
+<body>
+  <GameNav />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/rooms-and-exits/">Rooms &amp; Exits</a> &gt; Chapter 4 &gt; Level 6</nav>
+
+  <main class="seo-section">
+    <h1>Rooms &amp; Exits Chapter 4 Level 6 Walkthrough: Aeronautics Museum</h1>
+
+    <p>Aeronautics Museum is room <b>6 of 15</b> in Chapter 4, <i>Pharaoh's Bride</i>, and it is the chapter's first two-room level after the tombs: an <b>exhibit hall</b> built like an aircraft cabin, and a <b>pilot's lounge</b> behind a porthole door. The hall carries the big displays — a long glass case under framed aircraft pictures, a wall of oval windows, three glass pedestals around a jet engine, a red fuselage section on stands and the green <b>EXIT</b> door. The lounge is the working room: three round tables with flying models, a mannequin in a blue uniform jacket, a hot-air-balloon model on a stool, a long cabinet stacked with helmets and headphones, and the three framed grids that matter later.</p>
+
+    <p>The level is a machine for making you walk. Almost nothing is solved where it is found: the keyboard is in one corner and the word it wants is on a model case somewhere else, the six-wire junction box sits in the hall while the pieces that power it come out of the lounge, and the last ten minutes are spent setting a shelf of twelve model jets into a pattern before a card goes into a reader by the door.</p>
+
+    <div class="disclaimer">Unofficial fan-made guide. Not affiliated with Webelinx Games, the developer of Rooms &amp; Exits: Escape Room Games.</div>
+
+    <div class="verify-note">Rebuilt frame by frame at one frame per second from the <b>full 9:21 run</b> (562 frames, 1080p). Everything printed as a number was read more than once: the three-dial panel sits on <b>187</b> across five consecutive frames; the shape panel's <b>5 3 2</b> is legible in two independent passes; the twelve-plane shelf arrangement was read off the full frame and again off a 2&times; crop; and the completion card's <b>Time 22:22</b> and <b>+50</b> agree in every read. Where the capture would not settle a value it is written up at the bottom instead of guessed.</div>
+
+    <LevelSelector chapter={4} current={6} variant="jump" label="Chapter 4 · Pharaoh's Bride" />
+
+    <div class="answer-box">
+      <span class="label">Quick answer</span>
+      <p>Aeronautics Museum is room 6 of 15 in Chapter 4. The red three-dial panel wants <b>187</b>; the shape panel reads <b>5 3 2</b>; and the level ends by putting the <b>ID card / Keycard</b> into the <b>Aeronautics</b> reader beside the EXIT door.</p>
+      <ol>
+        <li>Walk the hall first: keyboard with four letter slots, the model case, the long display case, the three glass pedestals (<b>0:18–0:54</b>).</li>
+        <li>Type into the <b>QWERTY keyboard</b> on the case (<b>0:42</b>) — four letters, one slot each.</li>
+        <li>Set the <b>directional pad</b> in the hall; its counter starts at <b>0/6</b> (<b>1:00</b>).</li>
+        <li>Open the <b>junction box</b> with the coloured wires (<b>1:06</b>) and match the six colours across.</li>
+        <li>Move into the <b>pilot's lounge</b> (<b>1:12</b>) and read the three framed <b>5x5 grids</b> — blue, green, purple (<b>1:44</b>).</li>
+        <li>Set the red <b>three-dial panel</b> to <b>187</b> (<b>2:00–2:18</b>).</li>
+        <li>Clear the lounge <b>charging station</b> with its red button until the bar is fully green (<b>2:40–3:10</b>).</li>
+        <li>Solve the <b>shape panel</b>: the shapes give <b>5 3 2</b> (<b>3:34–4:00</b>).</li>
+        <li>Place the four aircraft — <b>three helicopters and one plane</b> — on the tray (<b>4:06</b>).</li>
+        <li>Work the red <b>keypad</b> with the three-pane readout (<b>4:30</b>).</li>
+        <li>Finish the <b>six-wire</b> junction box in the hall (<b>5:10–6:40</b>).</li>
+        <li>Build the white biplane on the coffee table and take the <b>ID card</b> (<b>6:50–7:01</b>).</li>
+        <li>Return to the directional pad and push its counter from <b>3/6</b> to <b>4/6</b> (<b>7:24–7:30</b>).</li>
+        <li>Set the <b>4x3 model-plane shelf</b> — yellow row, green/blue/blue, blue/red/red, green/red/green (<b>8:00–8:31</b>).</li>
+        <li>Take the <b>Keycard</b> (<b>9:12</b>) to the <b>Aeronautics</b> card reader by the EXIT door. <b>LEVEL COMPLETED!</b> at <b>9:20</b>.</li>
+      </ol>
+    </div>
+
+    <div class="video-wrap">
+      <div class="yt-facade" data-yt="Od43XPq_cPc" data-title="Rooms &amp; Exits Level 6 Aeronautics Museum Walkthrough Chapter 4"
+           role="button" tabindex="0" aria-label="Play video: Rooms &amp; Exits Level 6 Aeronautics Museum walkthrough">
+        <img src="https://i.ytimg.com/vi/Od43XPq_cPc/maxresdefault.jpg"
+             alt="Rooms and Exits Chapter 4 Level 6 Aeronautics Museum walkthrough video" loading="lazy" decoding="async" width="1280" height="720"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Od43XPq_cPc/hqdefault.jpg'">
+      </div>
+    </div>
+    <p class="video-cap">The Aeronautics Museum run used for every frame on this page.</p>
+
+    <!-- hero: frame f_0019 = t=18s -->
+    <img class="hero" src="/rooms-and-exits/c4l6-museum-hall.jpg" alt="Rooms and Exits Chapter 4 Level 6 Aeronautics Museum: the exhibit hall with a row of oval aircraft windows, a long glass display case under framed pictures of planes, three glass pedestals around a jet engine, a cabinet of model planes and the green EXIT door" width="1200" height="675" />
+
+    <h2>What this level actually is<span class="accent">.</span></h2>
+    <p>The spawn is the <b>exhibit hall</b>, and it is dressed as the inside of an aircraft: a row of <b>oval windows</b> along one wall, framed aircraft pictures above them, and a long low glass case that runs under the pictures. On the floor stands a <b>jet engine</b> on a cradle inside a glass column, a <b>red fuselage section</b> on trestles, three more glass pedestals with small exhibits, and against the back wall a wooden cabinet of colourful model planes with a telescope on top and a tall white rocket beside the door. The door itself is white with a green <b>EXIT</b> sign and a circular handle.</p>
+
+    <p>Through the opening on the left is the <b>pilot's lounge</b>: three carved round tables along the left wall each holding a flying model, a two-tier coffee table on a patterned rug, a tall glass cabinet, a long console under three framed grids, a mannequin wearing a blue uniform jacket with medals, a striped hot-air-balloon model on a stool, and two wooden propellers mounted over the doorway. Beside the doorway on the right wall is the <b>charging station</b> — a small screen over one big red button.</p>
+
+    <p>What separates this room from the five before it is that the level keeps a running score you can see. The <b>directional pad</b> in the hall carries a counter — <b>0/6</b> when the run first opens it, <b>3/6</b> at 7:24, <b>4/6</b> at 7:30 — so the pad is a six-step sequence you feed from elsewhere, not a one-shot lock.</p>
+
+    <h2>The map: what is where<span class="accent">.</span></h2>
+    <p>Everything we could identify and what it is for. Timestamps are video time.</p>
+    <table class="item-table">
+      <thead><tr><th>Object</th><th>Where</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Long display case</td><td>Hall, under the aircraft pictures</td><td>Runs the length of the window wall. Holds the exhibits the keyboard sits beside, and the <b>QWERTY keyboard</b> puzzle is worked here.</td></tr>
+        <tr><td>QWERTY keyboard</td><td>Hall, on the display case</td><td>Full letter keyboard with <b>four blank slots</b> above it (0:42). Wants a four-letter word.</td></tr>
+        <tr><td>Model case</td><td>Hall, left of the engine column</td><td>Three model aircraft in a case: a red-and-white biplane, a white supersonic jet and a white airliner (0:48).</td></tr>
+        <tr><td>Directional pad</td><td>Hall, on a wooden panel</td><td>Four arrows around a red button with a counter in the corner: <b>0/6</b> at 1:00, <b>3/6</b> at 7:24, <b>4/6</b> at 7:30.</td></tr>
+        <tr><td>Junction box</td><td>Hall wall</td><td>Metal panel with <b>six coloured wires</b> leaving the left side and the same six arriving on the right (1:06, re-opened 5:10–6:40).</td></tr>
+        <tr><td>Three framed grids</td><td>Lounge, over the long console</td><td>Three frames, each a <b>5x5</b> grid filled in a single colour: <b>blue</b>, <b>green</b>, <b>purple</b> (1:44).</td></tr>
+        <tr><td>Red three-dial panel</td><td>Lounge wall</td><td>Three digit dials under three round buttons (blue / green / purple). Starts <b>000</b>, run leaves it on <b>187</b> (2:00–2:18).</td></tr>
+        <tr><td>Charging station</td><td>Lounge, by the doorway</td><td>Screen over a large <b>red button</b>. Pressing fills a bar segment by segment until it is fully green (2:40–3:10).</td></tr>
+        <tr><td>Shape panel</td><td>Hall, on the back wall</td><td>Outlined shapes holding digits (<b>5 3 2</b>) above a 0-9 strip with an <b>X</b> key (3:34–4:00).</td></tr>
+        <tr><td>Aircraft tray</td><td>Hall, glass display</td><td>White tray with four round bases: <b>three helicopters</b> and <b>one fixed-wing model</b> (4:06).</td></tr>
+        <tr><td>Red numeric keypad</td><td>Hall</td><td>Three-pane readout over 0-9 keys plus backspace and enter arrows (4:30).</td></tr>
+        <tr><td>Coffee table</td><td>Lounge, centre</td><td>Takes the white aircraft model that the run assembles in two passes (6:50–7:10).</td></tr>
+        <tr><td>ID card</td><td>Lounge, picked up at 7:01</td><td>Lanyard badge with a photo and a printed qualification band. Kept to the end.</td></tr>
+        <tr><td>Model-plane shelf</td><td>Hall, tall open shelf</td><td><b>Twelve</b> model jets in <b>four rows of three</b>. The last exhibit the run touches (8:00–9:00).</td></tr>
+        <tr><td>Aeronautics card reader</td><td>Hall, beside the EXIT door</td><td>Black wall device, screen branded <b>Aeronautics</b>, card slot at the bottom (9:15). The level ends here.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Step by step<span class="accent">.</span></h2>
+    <p>The order below follows the recording. Timestamps are video time; the links jump to the matching second.</p>
+
+    <div class="step-card">
+      <span class="step-num">Step 1 · 0:18 · the hall</span>
+      <strong>Map the two rooms before touching anything</strong>
+      The run opens on a short cutscene with the two leads in front of a circular window, then cuts to the hall. Read it as two halves: the <b>window wall</b> with the long case and the framed aircraft pictures on one side, and the <b>door wall</b> with the model cabinet, the telescope, the rocket and the green EXIT sign on the other. The passage to the lounge is the opening on the left, and it is worth knowing now — half of this level is walking between the two.
+      <!-- frame f_0019 = t=18s -->
+      <img src="/rooms-and-exits/c4l6-museum-hall.jpg" alt="The Aeronautics Museum exhibit hall in Rooms and Exits Chapter 4 Level 6, with oval aircraft windows, a long glass display case, framed aircraft pictures, glass pedestals around a jet engine and the EXIT door" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=18s" target="_blank" rel="noopener">0:18</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 2 · 0:42 · the keyboard</span>
+      <strong>A full QWERTY keyboard and four empty letter slots</strong>
+      Set into the top of the long display case is a keyboard with a real letter layout — QWERTY row, ASDF row, ZXCV row — plus a backspace arrow on the left and an enter arrow on the right. Above it sit <b>four rectangular slots</b>, one letter each. Do not treat the slots as a code pad: there are no digits on this keyboard at all, so the answer is a word, and the game will only accept it when all four slots are filled.
+      <!-- frame f_0043 = t=42s -->
+      <img src="/rooms-and-exits/c4l6-keyboard.jpg" alt="The QWERTY keyboard puzzle in the Aeronautics Museum with four empty letter slots above a full letter keyboard" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=42s" target="_blank" rel="noopener">0:42</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 3 · 0:48 · the model case</span>
+      <strong>Three aircraft that will come back as a code</strong>
+      A low case near the engine column holds three finished models: a <b>red-and-white biplane</b>, a white <b>supersonic jet</b> with a needle nose, and a white <b>airliner</b>. They are the only models in the hall with a single-colour livery, which is what makes them worth a second look — the rest of the museum's aircraft are painted in bright colours. Nothing on the case is tapped; the case is a <i>reading</i>, not a lock.
+      <!-- frame f_0049 = t=48s -->
+      <img src="/rooms-and-exits/c4l6-model-case.jpg" alt="The model case in the Aeronautics Museum holding a red and white biplane, a white supersonic jet and a white airliner" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=48s" target="_blank" rel="noopener">0:48</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 4 · 1:00 · the directional pad</span>
+      <strong>Four arrows, one red button, a counter that starts at 0/6</strong>
+      On a wooden panel in the hall is a square pad: <b>up, down, left and right</b> arrows around a central <b>red button</b>, with a small counter in the corner. The run opens it and the counter reads <b>0/6</b>. Six steps, then — this pad is fed a direction at a time, and the game only counts the ones that are right. The run leaves it alone for the next six minutes.
+      <!-- frame f_0061 = t=60s (pad, counter 0/6) -->
+      <img src="/rooms-and-exits/c4l6-direction-pad.jpg" alt="The directional pad in the Aeronautics Museum: four arrows around a red button with a 0/6 counter" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=60s" target="_blank" rel="noopener">1:00</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 5 · 1:06 · the junction box</span>
+      <strong>Six coloured wires that have to find their twins</strong>
+      The hall wall carries a metal junction box with a service panel cut out of it. <b>Six</b> wires leave the left-hand terminal block — <b>red, blue, yellow, purple, green, black</b> — and the same six colours arrive on the right-hand block, scrambled. The job is a pure matching puzzle: reconnect each left-hand wire to the same colour on the right. There is no numbering and no ordering rule printed on the panel.
+      <!-- frame f_0067 = t=66s -->
+      <img src="/rooms-and-exits/c4l6-fuse-box.jpg" alt="The junction box in the Aeronautics Museum with six coloured wires leaving the left terminal block and six arriving on the right" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=66s" target="_blank" rel="noopener">1:06</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 6 · 1:12 · the lounge</span>
+      <strong>Through the opening on the left</strong>
+      The second room is the <b>pilot's lounge</b>. Three carved round tables with flying models, a two-tier coffee table on a rug, a tall glass cabinet, a long console with helmets, headphones and a red joystick on top, a mannequin in a blue uniform jacket with medals, and a striped hot-air-balloon model on a stool. Two wooden propellers are mounted over the doorway, and three framed grids hang over the console.
+      <!-- frame f_0207 = t=207s -->
+      <img src="/rooms-and-exits/c4l6-lounge.jpg" alt="The pilot's lounge in Rooms and Exits Chapter 4 Level 6 with round tables of flying models, a mannequin in a blue uniform, a hot-air-balloon model, propellers over the doorway and three framed grids on the wall" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=72s" target="_blank" rel="noopener">1:12</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 7 · 1:44 · the three grids</span>
+      <strong>Blue, green and purple 5x5 patterns</strong>
+      The three frames over the console each hold a <b>5x5 grid</b> of squares, and each grid is filled in exactly one colour: <b>blue</b> on the left, <b>green</b> in the middle, <b>purple</b> on the right. They are drawn as diagrams, not as buttons — nothing on the frames responds to a tap in this run. Read them as a set of three patterns the level will ask you to reproduce somewhere else.
+      <!-- frame f_0113 = t=113s -->
+      <img src="/rooms-and-exits/c4l6-framed-grids.jpg" alt="The three framed 5x5 grid pictures in the Aeronautics Museum lounge, one blue, one green and one purple" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=104s" target="_blank" rel="noopener">1:44</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 8 · 2:00 · the three-dial panel</span>
+      <strong>Two zeroes and a one, then 187</strong>
+      The rusty-red panel is the plainest lock in the level: <b>three digit dials</b> in a band, and above them <b>three round buttons</b> — blue on the left, green in the middle, purple on the right. The dials start at <b>000</b>; the run lifts the left dial to <b>1</b> (the panel reads <b>100</b>), then sets the other two, and from that point the display reads <b>187</b> on five consecutive frames. Print that: <b>187</b>. The colour buttons are a second, separate choice — the run does not visibly press them in the frames where the digits are legible.
+      <!-- frame f_0122 = t=122s (000) -->
+      <img src="/rooms-and-exits/c4l6-dial-lock.jpg" alt="The red three-dial panel in the Aeronautics Museum with three digit dials reading 000 and three round buttons above them" width="1200" height="675" loading="lazy" />
+      <!-- frame f_0142 = t=142s (187) -->
+      <img src="/rooms-and-exits/c4l6-dial-187.jpg" alt="The same red three-dial panel with the dials reading 187" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=120s" target="_blank" rel="noopener">2:00</a> · final state at <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=142s" target="_blank" rel="noopener">2:22</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 9 · 2:40 · the charging station</span>
+      <strong>One red button, and a bar that fills green</strong>
+      The wall panel beside the lounge doorway has a screen over a single large <b>red button</b>. Each press adds a block to the bar on the screen; the run works it from a mostly empty bar at <b>2:40</b> to a bar that is fully <b>green</b> by about <b>3:10</b>. There is no combination to guess — the puzzle is in getting to the panel in the first place, and in pressing until the screen changes colour.
+      <!-- frame f_0177 = t=177s (bar part-filled) -->
+      <img src="/rooms-and-exits/c4l6-charge-panel.jpg" alt="The charging station panel in the Aeronautics Museum lounge: a bar display over a large red button" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=160s" target="_blank" rel="noopener">2:40</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 10 · 3:34 · the shape panel</span>
+      <strong>Shapes that carry digits: 5, 3, 2</strong>
+      Back in the hall, a white panel holds outlined shapes, and the set the run leaves on screen reads <b>5</b>, <b>3</b>, <b>2</b>. Below the shapes is a strip of <b>0-9</b> keys with an <b>X</b> at the far end for clearing. The shapes are the clue and the strip is the input, so the puzzle is a conversion — work out what each shape stands for and type the digits in order.
+      <!-- frame f_0241 = t=241s -->
+      <img src="/rooms-and-exits/c4l6-shape-panel.jpg" alt="The shape panel in the Aeronautics Museum with outlined shapes holding the digits 5, 3 and 2 above a 0 to 9 key strip" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=214s" target="_blank" rel="noopener">3:34</a></div>
+    </div>
+
+    <InContentAd />
+
+    <div class="step-card">
+      <span class="step-num">Step 11 · 4:06 · the aircraft tray</span>
+      <strong>Three helicopters and one aeroplane on four round bases</strong>
+      A white glass-topped tray holds four miniature aircraft on blue circular bases: <b>three helicopters</b> and <b>one fixed-wing model</b>, with one of the helicopters painted dark green against the silver of the others. It is a placement puzzle rather than a code — the models are lifted and set down on the bases — and it belongs to the hall, not to the lounge.
+      <!-- frame f_0247 = t=247s -->
+      <img src="/rooms-and-exits/c4l6-aircraft-tray.jpg" alt="The white display tray in the Aeronautics Museum with three model helicopters and one fixed-wing aircraft on round blue bases" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=246s" target="_blank" rel="noopener">4:06</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 12 · 4:30 · the red keypad</span>
+      <strong>Three panes, and no code we can honestly print</strong>
+      The red-framed keypad has a three-pane readout over a standard 0-9 block with a backspace arrow and an enter arrow. The run works it here, but our capture never gives a clean read of the finished entry: the same crop of the readout yields different digits on different frames. The page therefore describes the keypad and stops — the digits are in the unverified list at the bottom rather than being guessed.
+      <!-- frame f_0271 = t=271s -->
+      <img src="/rooms-and-exits/c4l6-keypad.jpg" alt="The red numeric keypad in the Aeronautics Museum with a three-pane readout above keys 0 to 9 and arrow keys" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=270s" target="_blank" rel="noopener">4:30</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 13 · 5:10 · the wires again</span>
+      <strong>The long one: ninety seconds on the junction box</strong>
+      The run comes back to the junction box and stays there. From about <b>5:10</b> to <b>6:40</b> the only thing on screen is the metal panel and its six wires, being pulled one at a time from the left block to the matching colour on the right. This is the longest single puzzle in Aeronautics Museum — longer than the shelf — so budget for it.
+      <!-- frame f_0311 = t=311s -->
+      <img src="/rooms-and-exits/c4l6-wire-panel.jpg" alt="The junction box wire-matching puzzle in the Aeronautics Museum with six coloured wires across a metal panel" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=310s" target="_blank" rel="noopener">5:10</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 14 · 6:50 · the biplane</span>
+      <strong>A white aircraft built in two passes on the coffee table</strong>
+      On the lounge coffee table is a white model airframe. The run sets a part down, leaves, comes back and finishes it — the first pass leaves a half-built airframe at <b>6:46</b> and the second pass at <b>7:10</b> shows the completed <b>biplane</b> with both wings on. Nothing is typed here; the puzzle is which piece goes where.
+      <!-- frame f_0432 = t=432s -->
+      <img src="/rooms-and-exits/c4l6-biplane.jpg" alt="The completed white biplane model on the coffee table in the Aeronautics Museum lounge" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=410s" target="_blank" rel="noopener">6:50</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 15 · 7:01 · the ID card</span>
+      <strong>Pickup: ID card</strong>
+      The pickup is labelled <b>ID card</b>: a lanyard badge with a portrait photo and a blue-and-red band printed across the bottom. It stays in the inventory for the rest of the level, which is the tell — the only card reader in Aeronautics Museum is the one by the EXIT door.
+      <!-- frame f_0422 = t=422s -->
+      <img src="/rooms-and-exits/c4l6-id-card.jpg" alt="The ID card pickup in the Aeronautics Museum, a lanyard badge with a portrait photo and a printed band" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=421s" target="_blank" rel="noopener">7:01</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 16 · 7:24 · the pad again</span>
+      <strong>The counter moves 3/6 &rarr; 4/6</strong>
+      Back at the directional pad in the hall, the counter now reads <b>3/6</b>, and one more accepted direction takes it to <b>4/6</b> at <b>7:30</b>. If you are following along and your pad still reads <b>0/6</b>, you have missed two accepted steps somewhere earlier — the counter is the level's own progress bar for this puzzle, so use it rather than retracing blindly.
+      <!-- frame f_0446 = t=445s (pad, counter 3/6) -->
+      <img src="/rooms-and-exits/c4l6-direction-pad-724.jpg" alt="The directional pad in the Aeronautics Museum with its counter reading 3/6" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=444s" target="_blank" rel="noopener">7:24</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 17 · 8:00 · the shelf</span>
+      <strong>Twelve model jets in four rows of three</strong>
+      The tall open shelf against the hall wall carries the level's biggest set piece: <b>twelve</b> model jets, <b>four rows of three</b>, and they are not stacked at random — each row is a colour group except where one is out of place. At <b>8:31</b>, when the run has finished with the shelf, the rows read:
+      <table class="shelf" aria-label="The model-plane shelf arrangement in the Aeronautics Museum">
+        <tbody>
+          <tr><td class="y">yellow</td><td class="y">yellow</td><td class="y">yellow</td></tr>
+          <tr><td class="g">green</td><td class="b">blue</td><td class="b">blue</td></tr>
+          <tr><td class="b">blue</td><td class="r">red</td><td class="r">red</td></tr>
+          <tr><td class="g">green</td><td class="r">red</td><td class="g">green</td></tr>
+        </tbody>
+      </table>
+      <p class="grid-note">Read off the full frame and again off a 2&times; crop; both reads agree. Treat it as the state the recording ends on rather than as the only legal answer.</p>
+      <!-- frame f_0512 = t=512s -->
+      <img src="/rooms-and-exits/c4l6-plane-shelf.jpg" alt="The model-plane shelf in the Aeronautics Museum holding twelve coloured model jets in four rows of three" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=480s" target="_blank" rel="noopener">8:00</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 18 · 9:12 · the Keycard</span>
+      <strong>Three items left in the bag: blueprint, badge, Keycard</strong>
+      When the inventory is next opened, three slots are filled: a folded <b>blueprint</b>, the <b>ID badge</b> from 7:01, and a <b>Keycard</b> — a blue card with a white aircraft printed on it, which is the item selected and named on screen. That is the level telling you it is over: one card in the bag and one card slot in the room.
+      <!-- frame f_0554 = t=554s -->
+      <img src="/rooms-and-exits/c4l6-keycard.jpg" alt="The Aeronautics Museum inventory showing a blueprint, the ID badge and the selected Keycard with its label" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=552s" target="_blank" rel="noopener">9:12</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 19 · 9:15 · the reader</span>
+      <strong>The Aeronautics card reader by the EXIT door</strong>
+      The last object the run touches is a black wall device beside the white exit door. Its screen is branded <b>Aeronautics</b>, it shows a wireless-style symbol, and there is a card slot at the bottom labelled <b>CARD</b>. The door itself stays shut in the frame — the level completes on the card going in, not on the door swinging open.
+      <!-- frame f_0556 = t=556s -->
+      <img src="/rooms-and-exits/c4l6-card-reader.jpg" alt="The Aeronautics card reader beside the EXIT door in Rooms and Exits Chapter 4 Level 6, with a branded screen and a card slot" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=555s" target="_blank" rel="noopener">9:15</a></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-num">Step 20 · 9:20 · the card</span>
+      <strong>LEVEL COMPLETED!</strong>
+      The level ends on the completion card: <b>+50</b> coins, a full efficiency bar, and <b>Time 22:22</b>. The same screen then offers a second <b>Reward!</b> panel with the piggy-bank pitch about banking coins for later — a store prompt, not another puzzle.
+      <!-- frame f_0561 = t=560s -->
+      <img src="/rooms-and-exits/c4l6-level-complete.jpg" alt="The LEVEL COMPLETED screen in Rooms and Exits Chapter 4 Level 6 Aeronautics Museum with the +50 coin reward, efficiency bar and time" width="1200" height="675" loading="lazy" />
+      <div class="ts">Watch: <a href="https://www.youtube.com/watch?v=Od43XPq_cPc&t=560s" target="_blank" rel="noopener">9:20</a></div>
+    </div>
+
+    <h2>Three things that waste time in Aeronautics Museum<span class="accent">.</span></h2>
+    <p><b>You hunt for a place to use the blueprint.</b> A folded blueprint sits in the inventory from early on and is still there at 9:12 next to the two cards. No lock in this level visibly takes it, so treat it as a reference sheet rather than a key item.</p>
+    <p><b>You read the three framed grids as a lock.</b> Nothing on the frames reacts to a tap in this run. They are a diagram of three patterns; the thing they feed is somewhere else in the room, and the run never works them directly.</p>
+    <p><b>You expect the last shelf to be a colour-sort.</b> It is not one colour per row: the bottom two rows break the pattern on purpose (blue/red/red and green/red/green). If you force one colour per row you will spend the end of the level fighting a shelf that was already correct.</p>
+
+    <h2>Where Aeronautics Museum sits in Chapter 4<span class="accent">.</span></h2>
+    <p>Chapter 4 is <i>Pharaoh's Bride</i> and runs <b>15 rooms</b>. Aeronautics Museum is room <b>6 of 15</b>, between <a href="/rooms-and-exits/chapter-4-level-5/">Dino World</a> and Art Museum. Where Dino World chained its items across four halls, this one keeps two rooms and makes you walk between them — the keyboard in the hall, the grids in the lounge, the shelf in the hall again.</p>
+    <p>If you like the grid-pattern half of this level more than the escape-room half, the site has the same reasoning in pure form: <a href="/meowdoku/">Meowdoku</a> and <a href="/">Shikaku</a> are both about reading a pattern off a grid and reproducing it.</p>
+
+    <LevelSelector chapter={4} current={6} compact={true} label="Chapter 4 · Pharaoh's Bride" />
+
+    <div class="cta-box">
+      <p>Previous room: <a href="/rooms-and-exits/chapter-4-level-5/">Chapter 4 Level 5 — Dino World</a></p>
+      <p>Next room: Chapter 4 Level 7 — Art Museum <span style="color:#9C8B7B">(guide in progress)</span></p>
+      <p>Back to: <a href="/rooms-and-exits/">All Rooms &amp; Exits walkthroughs</a></p>
+    </div>
+
+    <h2>Frequently asked questions<span class="accent">.</span></h2>
+    {faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p set:html={f.a} />
+      </details>
+    ))}
+
+    <h2>What this page could not verify<span class="accent">.</span></h2>
+    <div class="warn">
+      Five things, stated plainly so you know which parts of this page are reads and which are reconstruction.
+      <br><br>
+      <b>1. The four-letter word.</b> The QWERTY keyboard and its four slots are clear, but our capture never holds a frame where the finished word is legible above the keys. We do not print a word we did not read.
+      <br><br>
+      <b>2. The red keypad's code.</b> This is a read-quality problem, not a missing scene: the keypad is on screen for several seconds, but the same three-pane readout crops to different digits on different frames. When two reads of the same still image disagree, the number does not go on the page.
+      <br><br>
+      <b>3. The wire pairing.</b> The six colours are certain; the exact left-to-right match the run settles on is not. The page describes the rule (match colour to colour) rather than printing a mapping we only saw once.
+      <br><br>
+      <b>4. How many segments the bars have.</b> Both the lounge charging station and the completion card's efficiency bar have segment counts that our reads disagree on. The direction of travel is certain — the charging bar ends fully green and the efficiency bar ends full — so the page says "full" and not a number.
+      <br><br>
+      <b>5. What the three colour buttons on the dial panel do.</b> Blue, green and purple are plainly there above the digits, and the digits <b>187</b> are beyond doubt, but the frames where the run presses the colour buttons are not clearer than the digit frames, so we do not claim an order.
+    </div>
+  </main>
+  <AdSlot />
+  <SideAd />
+</body>
+</html>
