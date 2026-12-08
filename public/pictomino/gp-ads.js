@@ -18,7 +18,8 @@
   var ADSTERRA_OFF = true; // 2026-11-17 法老撤除（全站零广告，验 Adsterra 是否伤排名）
   var CLIENT = 'ca-pub-5225990079437405';
   // ⚠ 与 src/lib/adsense.ts 的 ADSENSE_SLOTS 保持一致；留空 = 该位不出
-  var SLOTS = { left: '', right: '' };
+  // 2026-12-08 零广告实验结案，手动侧栏恢复（同 unit id 复用，160×600 固定尺寸）
+  var SLOTS = { left: '3408078063', right: '1600172373' };
 
   var any = (SLOTS.left ? 1 : 0) + (SLOTS.right ? 1 : 0);
   if (ADSTERRA_OFF && !any) return;
