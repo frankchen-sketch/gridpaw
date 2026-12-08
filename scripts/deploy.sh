@@ -240,11 +240,21 @@ if grep -qE "Deployment alias URL: https://[a-z0-9-]+\.gridpaw\.pages\.dev" /tmp
 fi
 
 say "── 4/5 IndexNow ──"
-# --from-git HEAD~1：只提交本次真正改动的页面，而不是笼统的 sitemap index。
-# 共享组件（components/layouts/lib）或动态路由有改动时，脚本会自动追加 sitemap
-# index 兜底——那些页面的具体 URL 不在 diff 里。多 commit 合并成一次部署时，
-# HEAD~1 只覆盖最后一个 commit，其余页面靠 sitemap 兜底，属预期。
-node scripts/indexnow-ping.mjs --from-git HEAD~1 2>&1 | tail -8 || say "⚠ IndexNow 失败（不阻塞上线）"
+# 用「上次成功部署的 sha」而不是 HEAD~1 作为 diff 起点。
+# 为什么：一次部署常含多个 commit，HEAD~1 只覆盖最后一个；如果最后一个是纯文档
+# commit（很常见），diff 出来只有 .md，脚本会误判「没有页面改动」而只提交 sitemap
+# index——2026-12-08 实测：172 个关卡页改了导航，IndexNow 却报 no page-level
+# changes。位置在 .git/ 下，不污染工作树也不进版本库。
+LAST_SHA_FILE="$(git rev-parse --git-dir)/gridpaw-last-deploy-sha"
+INDEXNOW_BASE="HEAD~1"
+if [ -s "$LAST_SHA_FILE" ]; then
+  CAND=$(cat "$LAST_SHA_FILE")
+  if git cat-file -e "$CAND^{commit}" 2>/dev/null && git merge-base --is-ancestor "$CAND" HEAD 2>/dev/null; then
+    INDEXNOW_BASE="$CAND"
+  fi
+fi
+say "  diff 起点：$INDEXNOW_BASE"
+node scripts/indexnow-ping.mjs --from-git "$INDEXNOW_BASE" 2>&1 | tail -8 || say "⚠ IndexNow 失败（不阻塞上线）"
 
 say "── 5/5 线上自检（证明生产跑的是这份构建）──"
 CB="$RANDOM$RANDOM"
@@ -273,6 +283,10 @@ say "── 收尾 GSC sitemap 重提交 ──"
 # 走 API 重提交会当场触发一次下载（实测提交后几秒 lastDownloaded 就更新），新页发现快得多。
 # 放在自检之后：先证明生产跑的是这份构建，再告诉 Google 来抓。失败不阻塞上线。
 bash scripts/gsc-resubmit-sitemap.sh gridpaw.com || say "⚠ GSC sitemap 重提交失败（不阻塞上线）"
+
+# 记住这次成功部署的 sha：下次 IndexNow 从这里 diff，而不是只看 HEAD~1
+# （原因见 4/5。只在本步之后写，失败的部署不会推进这个游标）。
+git rev-parse HEAD > "$LAST_SHA_FILE" 2>/dev/null || true
 
 export DEPLOY_VERSION="$EXPECTED"
 
