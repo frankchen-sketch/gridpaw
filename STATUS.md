@@ -18,7 +18,7 @@
 
 ## 现役状态摘要（截至 2026-11-09）
 
-- **零广告实验上线（2026-11-25 16:54，`29fd244`，线上 sw.js 指纹实测 `29fd244`）**：AdSense **全站关停** —— `ADSENSE_AUTO=false` + 6 个手动位 id 全清空。**为什么不是只关自动广告**：`ADSENSE_LOADER = AUTO || 任一位有 id`，只关 AUTO 时 loader 仍注入、Google 后台自动广告照样插位；必须物理零广告才叫复现（线上 curl `/brain-puzzle-3-level-36/`、`/brain-teasers-for-adults/`、`/rooms-and-exits/`、首页的 `pagead2.googlesyndication.com` 全部 0）。**起因**：11-20 20:41 自动广告上线 → 11-22 起 bp3 organic 会话三日腰斩 877→360→162→102（崩前 11-12 = 539），而 11-17~20 零广告窗口内 bp3 = 707~898。**判据（12-02 读 GA4 organic，BP3 landing）**：≥300/天 = 广告是主因（保持零广告）；仍在 ~100 = core update 最终态（广告嫌疑排除，手动位可回填）。**恢复值**：left `3408078063` / right `1600172373` / incontent `6686471388`（git 历史 `96e39d0`）。**代价** $0.50/天（11-21 广告收入口径）。**破例部署（记录在案）**：主 worktree 有他人 WIP + 3 个在飞 worktree 游离 commit（homefix 2 / chlog 1 / home-v9 2）→ `deploy:safe` 闸门③必拦，按 AGENTS「并行 WIP 在飞时从干净 worktree 构建」执行：`/tmp/gp-ads-off` detached @ origin/main `b01ccfa` → cherry-pick `96e39d0` → build 1066 页 → `cf-auth` + wrangler `--branch main` → IndexNow HTTP 200 → push 快进 `b01ccfa..29fd244`。同窗口 16:46 另一会话刚部署 b01ccfa（合并列车 #76 krillion-answers），本次基于它、未回滚任何在飞内容。
+- **零广告实验上线（2026-11-25 16:54，`29fd244`，线上 sw.js 指纹实测 `29fd244`）**：AdSense **全站关停** —— `ADSENSE_AUTO=false` + 6 个手动位 id 全清空。**为什么不是只关自动广告**：`ADSENSE_LOADER = AUTO || 任一位有 id`，只关 AUTO 时 loader 仍注入、Google 后台自动广告照样插位；必须物理零广告才叫复现（线上 curl `/brain-puzzle-3-level-36/`、`/brain-teasers-for-adults/`、`/rooms-and-exits/`、首页的 `pagead2.googlesyndication.com` 全部 0）。**起因**：11-20 20:41 自动广告上线 → 11-22 起 bp3 organic 会话三日腰斩 877→360→162→102（崩前 11-12 = 539），而 11-17~20 零广告窗口内 bp3 = 707~898。**判据（12-02 读 GA4 organic，BP3 landing）**：≥300/天 = 广告是主因（保持零广告）；仍在 ~100 = core update 最终态（广告嫌疑排除，手动位可回填）。**恢复值**：left `3408078063` / right `1600172373` / incontent `6686471388`（git 历史 `96e39d0`）。**代价** $0.50/天（11-21 广告收入口径）。**破例部署（记录在案）**：主 worktree 有他人 WIP + 3 个在飞 worktree 游离 commit（homefix 2 / chlog 1 / home-v9 2）→ `deploy:safe` 闸门③必拦，按 AGENTS「并行 WIP 在飞时从干净 worktree 构建」执行：`/tmp/gp-ads-off` detached @ origin/main `b01ccfa` → cherry-pick `96e39d0` → build 1066 页 → `cf-auth` + wrangler `--branch main` → IndexNow HTTP 200 → push 快进 `b01ccfa..29fd244`。同窗口 16:46 另一会话刚部署 b01ccfa（合并列车 #76 krillion-answers），本次基于它、未回滚任何在飞内容。**2026-12-08 结案 → 手动位已恢复上线（`96eb95f`）**：零广告 13 天 Google 侧零恢复（GA4 Organic 11-21 峰 1,171 → 12-08 60；GSC 11-20 1,207 clicks → 12-03~06 24~40）→ 判为 November core update 最终态、广告嫌疑排除（10/10 抽页仍 Submitted and indexed，曝光 -92% 是排名下滑）。只回 left/right/incontent 三个有 id 的手动位，`ADSENSE_AUTO` 保持 false；线上实测内容页 loader=1 + 3 个 slot id、play surface 9/9 页零广告。后台 gridpaw.com「准备就绪 / Ads.txt 已授权 / 自动广告启用 / 自动优化停用」（代码 AUTO=false 关不住后台自动广告，这是已知且本期不处理）。体检全档 → `research/2026-12-08-health-check.md`
 
 - **BP3 / Amochi / R&E 收录审计（2026-11-25 午，分支 `ops/2026-11-25-serp-check`）**：昨天 23:00（`850f740`）上线批的收录兑现情况用 GSC URL Inspection 逐页查实（技术层全绿：200 / canonical 自指 / 无 noindex / sitemap 706 URL 全带 lastmod / hub 内链完整——R&E hub 链 61 页、amochi hub 链 133、bp3 answers 链 188）。**三族结论分开看，不是一个答案**：① **BP3 老 137 页全在索引**，28 天 224,398 imp / 14,032 click / imp 加权位次 **3.9**（全站流量支柱，收录与排名都健康）。② **BP3 新 51 页（138–188）全部未收录**（抽 18 页 100% `Discovered - currently not indexed` / `Never crawled`）—— 11-24 当天才上线，属正常排队，**11-27 复查节点**。③ **Amochi 135 页只有 hub 进索引**（11-24 抓取，28 天 16 imp / pos 1.9，纯品牌词），133 关卡页 + `/find/` 抽样 11/11 全未索引 —— 同样昨天才上线。④ **R&E 是真问题：61 关页里 24 页（39%）至今未收录**，且不是「新页等待」能解释的 —— Ch1（11-07 上线，18 天）**6/11 未收录**（L1/L3/L7 `Discovered`，L8/L11 `URL is unknown to Google`）、Ch2（11-17）23/26 收录、**Ch3（11-18/19）15/24 未收录**（L2–L7、L12–L17、L19、L22、L24）。已收录的 36 页 28 天 8,836 imp / 278 click / pos **4.7**（Ch2 L12 单页 824 imp / 54 click / pos 3.1）。**结论：瓶颈 100% 在「进索引」环节，不在排名** —— 进了索引的页全部落在 pos 3-5 第一页。**独立第二源交叉验证**（web_search 实测）：`brain puzzle 3 level 171 answer` top10 无 gridpaw（YouTube×5 + trickystorywalkthrough #2）；`rooms and exits chapter 3 level 14 storage room walkthrough` top4 无 gridpaw（trickystory #1、rgamereview #2/3）—— 与未收录状态一致，且证明赛道可打（竞品同题页在 #1）。**归因**：IndexNow 只进 Bing/Yandex，Google 侧「补收录」实际只有 sitemap 重提交（触发 sitemap 再下载，不催抓取）；Ch1 18 天仍不抓 = 站级抓取预算/质量筛选，不是内容缺失（同批同模板页有的收了有的没收）。**那批 11-19 「观察节点」的结论现在成立：问题在爬取预算，改内容没用。** 动作优先级见待决策节。逐 URL 明细 → `research/2026-11-25-index-audit.md`。
 
@@ -972,3 +972,45 @@ sitemap 仍不含它）。
 2. 角标改白底深红字 `.gp-hub-tile .gp-hub-badge{background:#fff;color:#B3261E;border:1px solid #E7D3BF;font-size:9px}`（对比 7.5:1），手机 8px。
 
 实测：桌面 1280 计算样式 bg #fff / color rgb(179,38,30) / 9px / 39×16；手机 390 → 8px / 33×15 且 `display:block`（改前为 none）；两档截图 vision 复核，描述小字仍正常显示。
+
+---
+
+## 2026-12-08 · AdSense 恢复 + 全站体检（站被 November core update 按住，广告无罪）
+
+**触发**：法老「gridpaw 是唯一过了 AdSense 的，想继续维护做收益 —— 把 AdSense 开起来、数据同步给 seo agent、做一轮体检」。
+
+### 结论（三句）
+
+1. **站没坏**：10/10 抽页 `Submitted and indexed`、sitemap 5 个全 Valid（1,040 URL）、robots/canonical/无 noindex 全绿 → **不是去索引化、不是技术事故**。
+2. **被 core update 按住**：曝光 8 天 110,004 → 9,097（**-91.7%**）、点击 5,735 → 263（**-95.4%**）、均位 3-4 → 5-23；11-22 一天内断崖（clicks 1,207→74）而 CTR 不变（5.37%→5.15%）。零广告 13 天零恢复 → **广告嫌疑排除**。12-08 仍比上周同日低 49%，12 月 core update 尚未落地（官方仍 preannounced）。
+3. **AdSense 已恢复上线**：`96eb95f`，只回 left/right/incontent 三个有 id 的手动位，`ADSENSE_AUTO` 保持 false（页内自动位实测 0% 可见率）；线上内容页 loader=1 + 3 个 slot id、play surface 9/9 页零广告；后台 gridpaw.com「准备就绪 / Ads.txt 已授权」。
+
+### 现在的流量结构（PVUV 7d 12-02~12-08）
+
+PV 12,474 / sessions 8,966 / UV 1,806（clean 1,652）；30 天 PV 51,105 / UV 7,979。
+来源：direct 9,120 PV（clean 仅 688 = 大头是爬虫）、**chatgpt.com 660 sessions（第 2 大）**、google.com 515、bing 69、ddg 47。
+GA4：Organic Search 11-21 峰 1,171 → 12-01~08 **60~78/天**；**AI 助手 ~100/天已超过 organic，是第一真人渠道**。
+
+### 待修（按优先级）
+
+| 级别 | 项 |
+|---|---|
+| P0 | 站级断崖（core update 最终态；无技术捷径，只能补内容/权威度，恢复以月计） |
+| P0 | `/brain-puzzle-3-answers/` 均位 5.8→**23.4**（BP3 流量中枢页掉到第 3 页） |
+| P1 | `/meowdoku-guide/` 曝光 6,502→23 |
+| P1 | 8 页 CTR 只有站内中位数一半（`/meowdoku-guide/` 2.6%、`/the-loop-puzzle/` 0.2%、`/arrows-puzzle-walkthrough/` 1.5%、`/arrows-puzzle/` 1.3%、`/rotate-rings/` 2.2%、R&E ch1-l5 1.7%、ch1-l6 1.4%、ch2-l21 2.1%）—— **今天就能改、成本最低** |
+| P2 | 收录缺口（Amochi 133 关卡页 + R&E 24/61）；ChatGPT 承接页未按 GEO 做 |
+| P3 | furriq.com AdSense「低价值内容 + Ads.txt 未找到」（同账号，不修影响账号健康度） |
+
+### seo agent 同步（本次代码改动）
+
+`~/.hermes/scripts/gfs-seo-agent.py`：
+- 新增 `EXTERNAL_SITES = [{"domain": "gridpaw.com"}]` —— 不在 GFS 引擎里的站并入同一份体检，只出报告不写 issue 通道（引擎无此 site）。
+- **新增站级断崖判据**（原 28 天窗口会把崩盘平均掉：28 天 CTR 4.9% 看着正常）：取近 7 天 vs 前 7 天、以及近 7 天日均 vs 28 天日均，曝光日均为基线 50% 以下或点击环比 -50% → `[high] 站级断崖`。`fmt_site` 头部同步显示 7 天环比。
+- 实测输出：`[high] 站级断崖：近 7 天点击 225、日均曝光 1,129，只有 28 天日均曝光 7,380 的 15%`。
+
+### 收益预期（老实说）
+
+11-21 的 $0.50/天 是 676 clicks/天、约 3,800 展示/天 的口径；现在真人浏览约为当时 1/4~1/5 → **恢复广告后 $0.1-0.2/天量级**。开起来的意义是保持变现通道活着，不是马上有钱。短期真能提收入的只有两条：CTR 问题页改 title、按 GEO 做 ChatGPT 承接页。
+
+体检全档（含逐页对比表、抽样 URL 状态、可复现命令）→ `research/2026-12-08-health-check.md`
