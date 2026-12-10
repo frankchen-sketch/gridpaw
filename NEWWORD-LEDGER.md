@@ -283,6 +283,9 @@ cron（job 1329cf1d31a5）去重真源。状态：`reported`（已报告未动�
 
 | 2026-12-09 20:00 | heat **0 候选**（脚本 0 分）+ **闸⑮ 垃圾 TLD 补 .guru/.autos** + T1 停读 | — | — | **本轮无 heat 候选**（4 批 359 词，0 候选；4 个 AAA/体育/考试词被品类闸拦；7 个品类外词未花量） | t1-monitor | 雷达（库 heat） | ① 0 候选 = 0 积分；② **闸⑮（heat_watch.py）**：垃圾域名组补 `.guru|.autos`（linki.guru 判例，同族 linki.autos / linkk.autos / musango.autos / badaki.guru 全在库、cat=other、page 0）；全库 **25,079 词**重放新增命中 5 条全为 *.guru/*.autos 垃圾域、**must-keep 0 误伤**（krillion/huedle/meowdoku/cat sudoku/room sort/minecraftle/perceptle/tidy room/boreen/unkrillion 全留）；webcafe-data commit `82e16ab`；③ T1 停读 0 分（12-08 08:00 真读 `fromCache=false`，同一 TTL 复读=同快照照扣 5 分，下一读点 ~12-22）；④ 门铃不响（无 T1 0→非 0 / 无目标赛道 Breakout / 无 heat≥30K 且 page≤5）；⑤ 余额 7,213，本轮 **0/25**。 |
 | 2026-12-09 20:00 | **krillion 源站复核（0 积分）**：早轮「死站」口径修正——站点没死，是答案镜像冻结 + 改版自营 | — | — | ① `/krillion-answers/` 官方答案镜像仍冻结在 **11-29 #137**（11-29 起日页全 404；答案页只到 11-28 #136）；② 新增 `/archive/` 是**它自己的每日局**：编号 2026-09-01=#1 → 12-07=#98，题面与官方**完全不同**（11-28：#89 = TV show set in LA / gaming mouse brand / casino game…；官方 #136 = green fruit / South America city / FPS…），且 12-08/09 已 404；③ 站点性质 = 单人 fan site（挂 AdSense pub-5654617376526903），**不是可用的官方答案源**；④ A 仍须官方 $5 archive 或自采；C「先证收录」卡在「冻结归档」拍板；GSC 推送队列当前已跑空（无 pending 枢纽页），批准后把 hub+3 日页加队即可自动推。 | reported（待拍板·第 3 轮） | krillion | 结论不变：先证收录再谈日更；未授权不付费、不建 cron、不动线上导航。 |
+| 2026-12-10 08:00 | heat **1 候选：arkheron 停运不做**（脚本已花 10：量 5 + 长尾 5）+ T1 停读 + 新增闸⑯ 停运词 | arkheron 5,400（page 1 / targeted 16；长尾 arkheron game 320） | 未查（长尾 <3,000 门槛） | **1/1 零承接**：Arkheron = 前暴雪 Rob Pardo 的 Bonfire Studios 首作，11-27 EA 上线、12-08 宣布 **35 天即关服**（12-31 服务器关停 + 工作室关闭 + 全额退款）；heat 3.4 是临终关注，内容生命周期小于索引周期，且 gridpaw 无新闻/退款页形态。库 verdict=skip 与本轮独立判断一致（硬事实能看见，不是滞后问题） | dropped | 雷达（库 heat；verdict skip 仅对照） | ① 本轮合计 **10/25**（全部为脚本预取），余额 7,203，门铃 0；② 品类闸拦 7 个 AAA/体育/考试词；③ 品类外未花量 3 个（best seo tool / nancy grace roman space telescope / forrest frank tour，零游戏信号）；④ **新增闸⑯（heat_watch.py）**：停运/临终关注词按 kw + verdict_reasons 硬措辞拦截、不花量；全库 25,216 词重放命中 23 条全为停运/退款/新闻类，谜题赛道 must-keep 0 误伤（1 条 deepseek shutdown scripts 属多词技术短语，本就被品类外拦）；⑤ 相关长尾 arkheron xbox game pass closure（heat 0.39 / page 0，库判 worth）同为临终关注，闸⑯命中，不做。 |
+| 2026-12-10 08:00 | arkheron | 5,400（US；长尾 arkheron game 320） | 未查（长尾 <3,000 门槛） | heat 3.4（GPTs×3.4，growth +43%，kind=new，appear 2026-02-15 / burst 2026-12-08；spark 尾段 15/13/6/100 = 关服新闻脉冲）/ page_count 1 / targeted 16；**游戏本体**：等距 3v3 PvP 爬塔（12 Eternals / Relics / Ascension 与 Spires 两模式），$24.99，Xbox Game Pass 前 3 个月 + Friend Pass；官方公告（Rob Pardo 署名）：EA 发售 35 天即关服，12-31 关服、Bonfire Studios 关闭、全额退款、12-09 最后一版更新 | dropped | 雷达（库 heat；verdict skip 仅对照） | ① 三条判否：**3 周后游戏消失**（内容生命周期小于索引周期）；**SERP 被官网/Steam/GameSpot 占满**（page 1 的唯一专门页是官方）；**品类不符**（PvP 非谜题，gridpaw 无新闻/退款模板）；② 归属显示「通用词」只因 iTunes 无手游 app——归属门对手游有效、对 PC/主机品牌结构性失明，不能读成「无主」；③ 脚本原判「🟡 小做 1 页」只按量算，本轮人工覆盖并入闸⑯。 |
+| 2026-12-10 08:00 | T1 词族复核（**停读**：12-08 08:00 真新读 `fromCache=false`，同一 TTL 复读=同快照照扣 5 分；2026-11-22 纪律） | — | — | 无新观测（上轮读数：meowdoku 10=135,000 / hints 720 / levels 390 / walkthrough null / amaze go 6,600 / arrows 5,400 / cat sudoku 6,600，全平）；另做 16 批 1,086 词免费扫描：T1/Oakever/Ecffri 相关词 **0 命中** | t1-monitor | T1监控 | 本轮 T1 **0 分**；下一读点 = TTL 滚动（约 12-22）或出现从未查过的新词；供给侧非周一不查。 |
 
 ## 验证四道闸（标准动作链，每词 ≤15 分）
 
@@ -297,12 +300,14 @@ cron（job 1329cf1d31a5）去重真源。状态：`reported`（已报告未动�
 |---|---|---|
 | 逻辑谜题 / 猫主题 | **gridpaw 内页**（rules/tips/daily/solver 模板已有） | 现有 11 游戏引擎 + game-site-seo-pages skill |
 | 一次性脉冲 / IP 词 / 品种词 | dropped | 台账已有判例（snake doodle / cat in the hat / bengal cat） |
+| 停运/临终关注词（游戏关服/退款新闻） | dropped | 判例 arkheron（2026-12-10）：EA 35 天关服，内容生命周期小于索引周期；闸⑯ 自动拦、不花量 |
 | 其他品类爆款（每日词游等） | dropped（先放） | 专注 gridpaw 现有游戏扩量；数据留档备查 |
 
 ## 口径备注
 
 - 量/KD 来自 webcafe-seo MCP（keyword_ideas 快照库 2026-10-10 查询，快照滞后 1-2 月，最新 2026-08）
 - 快照库查不到 ≠ 没人搜：真空期新词必须换证据（serp 实测 + google_trends 看出现时间）
+- **归属门只认手游 app（iTunes）**：PC/主机游戏品牌（arkheron）在归属列显示「通用词」，不代表无主——它只是没有手游 app。PC/主机词必须另看 SERP/官网，不能凭归属判空位。
 - 调价纪律：贵工具（keyword_ideas/site_keywords/site_history）一轮合计 ≤3 次；预计一轮 30 分以上先问用户
 - **Google Trends 标签口径（2026-11-11 结案）**：trends_rising 输出里「飙升」= **Breakout**（涨 >5000%，Trends 对 Breakout 不给精确百分比），带 +X% 的才是 Rising——**别把「飙升」当「低于阈值」**（历轮反读，11-11 起改正）。门铃判据 = Breakout 且谜题赛道，两条件同时成立
 
