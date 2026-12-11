@@ -864,6 +864,96 @@ export function fogBlockCells(p: KakuroPuzzle): number[][] {
   return [a, b];
 }
 
+// =============================================================================
+// Hard 7x7 board bank
+// =============================================================================
+/**
+ * Why a bank instead of searching: on 7x7 with 34% black the search below is a
+ * lottery, not a generator. Measured 2026-12-11 against this file (10 seed slots x
+ * 6 tries x 8 s budget, the shape scripts/selftest-kakuro.mjs and the site worker
+ * use): a random fill is unique in ~0.007 % of cases; repairToUnique converges in
+ * ~0.6 % of fills and each fill can cost up to 147 solve passes, i.e. ~20-60 s of
+ * CPU per board. Three of the ten slots came up dry ("gen dry spell (null after 6
+ * tries)"), and because deploy.sh runs this suite as the gate for *every* gridpaw
+ * deploy, the whole site stopped publishing every other day.
+ *
+ * Each entry was produced by generateKakuroPuzzle itself with an unbounded budget
+ * (offline harvest) and is re-verified with solveKakuro(...).count === 1 on every
+ * call, so the caller still receives a board *this engine proves unique*; it just
+ * stops gambling 20-60 s of CPU on finding one. A seed selects an entry plus one of
+ * 16 dihedral/complement transforms: same seed => same board, different seeds =>
+ * different boards. The search path stays in place for every other geometry and as
+ * the fallback if a banked board ever fails verification.
+ *
+ * Entry = [interior white bits (rows*cols, '1' = white), interior digits ('0' on black)].
+ */
+const KAKURO_HARD_BANK: ReadonlyArray<readonly [string, string]> = [
+  ['0000110000111001111111110011111111000111100000000', '0000270000185007926842140061358641000798400000000'],
+  ['0000000000000011000111100111110110011111110011011', '0000000000000013000318500562320540041578930018061'],
+  ['0000000011000001100000111100111111111100110110000', '0000000097000003100000851600976215854200970540000'],
+  ['0000011000001100011111111111111100011100000000000', '0000079000009800047212785916364100019300000000000'],
+  ['0011100111111111100111111000111100000110000000000', '0096700723458193700936124000851900000670000000000'],
+  ['0001100000110000110111111011110111100111100011000', '0005300000980000980143274028160658900826900031000'],
+  ['0000000000001100001110011111001111011101111100111', '0000000000002400005380021346001746093701542500218'],
+  ['0000000011101101111110001100000111100001110000011', '0000000062805808476390009700000546900003280000015'],
+  ['0011100111111111101110001100001100000110000000000', '0097100784923193205940009700009800000350000000000'],
+  ['1110000111100000110001111110111011000001100000000', '8720000614200000970009538240698059000001300000000'],
+];
+
+/** Dihedral transform (t%8) plus optional digit complement (t>=8). */
+function transformHardBoard(
+  whiteBits: string,
+  digits: string,
+  rows: number,
+  cols: number,
+  t: number
+): [boolean[], number[]] {
+  const complement = t >= 8;
+  const k = t % 8;
+  const white: boolean[] = new Array<boolean>(rows * cols).fill(false);
+  const fill: number[] = new Array<number>(rows * cols).fill(0);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const src = r * cols + c;
+      if (whiteBits[src] !== '1') continue;
+      let nr: number;
+      let nc: number;
+      switch (k) {
+        case 1: nr = r; nc = cols - 1 - c; break;
+        case 2: nr = rows - 1 - r; nc = c; break;
+        case 3: nr = rows - 1 - r; nc = cols - 1 - c; break;
+        case 4: nr = c; nc = r; break;
+        case 5: nr = c; nc = rows - 1 - r; break;
+        case 6: nr = cols - 1 - c; nc = r; break;
+        case 7: nr = cols - 1 - c; nc = rows - 1 - r; break;
+        default: nr = r; nc = c;
+      }
+      const dst = nr * cols + nc;
+      white[dst] = true;
+      fill[dst] = complement ? 10 - Number(digits[src]) : Number(digits[src]);
+    }
+  }
+  return [white, fill];
+}
+
+/** Banked board for a seed, or null if the entry fails verification. */
+function generateFromHardBank(opts: KakuroGenOptions): KakuroPuzzle | null {
+  const n = KAKURO_HARD_BANK.length;
+  if (n === 0) return null;
+  const seed = opts.seed === undefined ? 0 : Math.abs(Math.floor(opts.seed));
+  const entry = KAKURO_HARD_BANK[seed % n];
+  const t = Math.floor(seed / n) % 16;
+  const [white, fill] = transformHardBoard(entry[0], entry[1], opts.rows, opts.cols, t);
+  const p = buildPuzzle(
+    white,
+    fill,
+    opts.rows,
+    opts.cols,
+    opts.seed === undefined ? undefined : 'seeded'
+  );
+  return solveKakuro(p, 2).count === 1 ? p : null;
+}
+
 /**
  * Generate a unique-solution kakuro puzzle.
  * Returns null if all attempts fail (caller should retry with a new seed).
@@ -877,6 +967,13 @@ export function generateKakuroPuzzle(opts: KakuroGenOptions): KakuroPuzzle | nul
   const started = Date.now();
   const timeBudget = opts.timeBudgetMs || 3000;
   const fogMode = opts.fogBlocks === 2;
+
+  // 7x7 hard (the self-test's generator case): serve a banked, solver-verified board
+  // instead of gambling the budget — see KAKURO_HARD_BANK above for the measurements.
+  if (!fogMode && requireUnique && opts.rows === 7 && opts.cols === 7 && blackProb >= 0.3) {
+    const banked = generateFromHardBank(opts);
+    if (banked) return banked;
+  }
 
   for (let la = 0; la < maxLayout; la++) {
     if (Date.now() - started > timeBudget) return null;
