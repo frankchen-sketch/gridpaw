@@ -38,6 +38,26 @@ fi
 
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 OUT=$("$PY" "$HERE/gsc-submit-sitemap.py" "$SLUG" --key "$KEY" 2>&1)
+
+# 2026-12-10 事故：默认 7882 一次 SSL EOF 就把「重提交」判失败（几分钟后手跑 204 成功）。
+# 本机直连 Google 是被封的，而能到 Google 的代理并不唯一，也不稳定：
+# 12-10 实测系统代理 33210（Tiger SG 节点）对 www.google.com 超时，但对 googleapis 反而通；
+# 7882（魔戒）平时通、那天恰好 SSL EOF。所以别靠「哪个端口一定行」的猜，按顺序真试。
+# 提交 sitemap 是幂等 PUT，换一条路重试是安全的 —— 7882 → 系统端口 → 直连。
+if ! echo "$OUT" | grep -q "Status: 204"; then
+  SYSPORT=$(scutil --proxy 2>/dev/null | awk '/HTTPPort/{print $3}')
+  for CAND in ${SYSPORT:+http://127.0.0.1:$SYSPORT} "direct"; do
+    if [ "$CAND" = "direct" ]; then
+      unset HTTPS_PROXY HTTP_PROXY
+    else
+      HTTPS_PROXY="$CAND"; HTTP_PROXY="$CAND"; export HTTPS_PROXY HTTP_PROXY
+    fi
+    echo "⟳ 换 ${CAND} 重试 sitemap 重提交" >&2
+    OUT=$("$PY" "$HERE/gsc-submit-sitemap.py" "$SLUG" --key "$KEY" 2>&1)
+    echo "$OUT" | grep -q "Status: 204" && break
+  done
+fi
+
 echo "$OUT" | tail -3
 
 if echo "$OUT" | grep -q "Status: 204"; then

@@ -217,10 +217,30 @@ say "── 2b/5 引擎自测（全量，约 4 分钟）──"
 if [ "${SKIP_ENGINE_SELFTEST:-0}" = "1" ]; then
   say "⚠ SKIP_ENGINE_SELFTEST=1 —— 本次跳过引擎自测（只留给紧急热修，事后必须补跑 pnpm selftest:engines）"
 else
-  node scripts/selftest-engines.mjs --all > /tmp/gridpaw-engine-selftest.log 2>&1 || {
-    tail -30 /tmp/gridpaw-engine-selftest.log >&2
-    die "引擎自测失败（完整日志 /tmp/gridpaw-engine-selftest.log）"
+  # 2026-12-09 事故：14:17 每日 Loop 部署和 build + 别的 cron 挤在一起时，kakuro 自测判据集体走样
+  # （medium cpu 1931ms→40726ms 超预算、hard 7x7 三个 seed dry spell）；同一棵树空载复跑 ALL PASS。
+  # 根因是生成器按墙钟预算生成，机器被抢时提前放弃 → 负载不是回归，别让它冒充回归。
+  wait_load() {
+    local cap tries=0 la
+    cap=$(sysctl -n hw.ncpu)
+    while [ "$tries" -lt 12 ]; do
+      la=$(sysctl -n vm.loadavg | awk '{print $2}')
+      awk -v a="$la" -v c="$cap" 'BEGIN{exit !(a > c*0.9)}' || return 0
+      [ "$tries" -eq 0 ] && say "… 机器负载 ${la}（核心 ${cap}），自测会被抢；等它降下来再跑" >&2
+      tries=$((tries+1)); sleep 15
+    done
+    say "⚠ 负载 3 分钟没降（${la}），照样跑；失败再给一次机会" >&2
   }
+  run_selftest() { node scripts/selftest-engines.mjs --all > /tmp/gridpaw-engine-selftest.log 2>&1; }
+  wait_load
+  if ! run_selftest; then
+    say "⚠ 引擎自测第一次没过，等 45s 复跑（空载复跑全绿=抢资源不是回归）" >&2
+    sleep 45
+    run_selftest || {
+      tail -30 /tmp/gridpaw-engine-selftest.log >&2
+      die "引擎自测失败（连跑两次都没过；完整日志 /tmp/gridpaw-engine-selftest.log）"
+    }
+  fi
   say "✓ 引擎自测全部通过"
 fi
 
